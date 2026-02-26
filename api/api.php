@@ -48,6 +48,10 @@ try {
             submitAnswer($pdo, $input);
             break;
             
+        case 'submit_all_answers':
+            submitAllAnswers($pdo, $input);
+            break;
+            
         case 'end_session':
             endSession($pdo, $input);
             break;
@@ -464,6 +468,174 @@ function submitAnswer($pdo, $input) {
         'max_points' => $max_points,
         'is_graded' => $is_graded
     ]);
+}
+
+/**
+ * تسجيل الإجابات دفعة واحدة
+ */
+function submitAllAnswers($pdo, $input) {
+    $session_id = $input['session_id'] ?? '';
+    $answers_list = $input['answers'] ?? []; // مصفوفة تحتوي على {question_id, student_answer}
+
+    if (empty($session_id) || !is_array($answers_list)) {
+        response(false, 'بيانات غير مكتملة أو غير صالحة');
+    }
+
+    // جلب الجلسة للتأكد من وجودها
+    $stmt = $pdo->prepare("SELECT id FROM sessions WHERE session_id = ?");
+    $stmt->execute([$session_id]);
+    $session = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if (!$session) {
+        response(false, 'الجلسة غير موجودة');
+    }
+
+    try {
+        $pdo->beginTransaction();
+
+        foreach ($answers_list as $ans_item) {
+            $question_id = intval($ans_item['question_id'] ?? 0);
+            $student_answer = $ans_item['student_answer'] ?? null;
+            
+            // في حالة الإرسال الدفعي، نفترض أن البيانات تأتي بتنسيق JSON الموحد
+            $answer_text = null;
+            $matching_answers = null;
+            $fill_blank_answers = null;
+            
+            if (is_string($student_answer) && strpos($student_answer, '{') === 0) {
+                $decoded = json_decode($student_answer, true);
+                if ($decoded) {
+                    $type = $decoded['type'] ?? '';
+                    if (isset($decoded['answer'])) {
+                        $raw_val = $decoded['answer'];
+                        if ($type == 'multiple_choice' || $type == 'true_false') {
+                            $student_answer = $raw_val;
+                        } else {
+                            $answer_text = $raw_val;
+                        }
+                    }
+                    if (isset($decoded['answers']) && is_array($decoded['answers'])) {
+                        $simple_fill = [];
+                        foreach ($decoded['answers'] as $a) {
+                            $simple_fill[] = $a['answer'] ?? '';
+                        }
+                        $fill_blank_answers = json_encode($simple_fill, JSON_UNESCAPED_UNICODE);
+                    }
+                    if (isset($decoded['pairs']) && is_array($decoded['pairs'])) {
+                        $matching_answers = json_encode($decoded['pairs'], JSON_UNESCAPED_UNICODE);
+                    }
+                }
+            }
+
+            // جلب بيانات السؤال لحساب الدرجة
+            $stmt_q = $pdo->prepare("
+                SELECT q.*, sq.points as assigned_points
+                FROM questions q
+                JOIN session_questions sq ON sq.question_id = q.id
+                WHERE q.id = ? AND sq.session_id = ?
+            ");
+            $stmt_q->execute([$question_id, $session['id']]);
+            $question = $stmt_q->fetch(PDO::FETCH_ASSOC);
+
+            if (!$question) continue;
+
+            $is_correct = false;
+            $points_earned = 0;
+            $max_points = $question['assigned_points'];
+            $is_graded = 1;
+
+            // معالجة نفس منطق التصحيح
+            switch ($question['question_type']) {
+                case 'multiple_choice':
+                case 'true_false':
+                    $student_clean = strtoupper(trim((string)$student_answer));
+                    $correct_clean = strtoupper(trim((string)$question['correct_answer']));
+                    $is_correct = ($student_clean === $correct_clean);
+                    $points_earned = $is_correct ? $max_points : 0;
+                    break;
+                case 'fill_blank':
+                    if (!empty($fill_blank_answers)) {
+                        $student_answers = json_decode($fill_blank_answers, true);
+                        $correct_answers = [];
+                        $fill_data_json = !empty($question['fill_blank_text']) ? $question['fill_blank_text'] : ($question['correct_answer_text'] ?? '');
+                        if (!empty($fill_data_json)) {
+                            $decoded_fill = json_decode($fill_data_json, true);
+                            $paragraphs = isset($decoded_fill['paragraphs']) ? $decoded_fill['paragraphs'] : $decoded_fill;
+                            if (is_array($paragraphs)) {
+                                foreach ($paragraphs as $para) {
+                                    if (isset($para['answer'])) $correct_answers[] = mb_strtolower(trim((string)$para['answer']));
+                                }
+                            }
+                        }
+                        $correct_count = 0;
+                        if (is_array($student_answers) && count($correct_answers) > 0) {
+                            foreach ($student_answers as $i => $ans) {
+                                if (isset($correct_answers[$i]) && mb_strtolower(trim($ans)) === $correct_answers[$i]) $correct_count++;
+                            }
+                            $points_earned = ($correct_count / count($correct_answers)) * $max_points;
+                            $is_correct = ($correct_count === count($correct_answers));
+                        }
+                    } else {
+                        $correct_answers = array_map('trim', explode(',', $question['correct_answer_text'] ?? ''));
+                        foreach ($correct_answers as $correct) {
+                            if (mb_strtolower(trim((string)$answer_text)) === mb_strtolower($correct)) { $is_correct = true; break; }
+                        }
+                        $points_earned = $is_correct ? $max_points : 0;
+                    }
+                    break;
+                case 'matching':
+                    $pairs = json_decode($question['matching_pairs'] ?? '[]', true);
+                    $student_matches = json_decode($matching_answers ?? '[]', true);
+                    $correct_count = 0;
+                    foreach ($pairs as $i => $pair) {
+                        $correct_right = $pair['right'] ?? $pair['match'] ?? '';
+                        $correct_left = $pair['left'] ?? $pair['item'] ?? '';
+                        $match_found = false;
+                        if (is_array($student_matches)) {
+                            foreach ($student_matches as $sm) {
+                                if (is_array($sm) && ($sm['left'] ?? '') === $correct_left && ($sm['right'] ?? '') === $correct_right) { $match_found = true; break; }
+                            }
+                        }
+                        if ($match_found) $correct_count++;
+                    }
+                    if (count($pairs) > 0) {
+                        $points_earned = ($correct_count / count($pairs)) * $max_points;
+                        $is_correct = ($correct_count === count($pairs));
+                    }
+                    break;
+                case 'short_answer':
+                case 'essay':
+                    $is_graded = 0;
+                    break;
+            }
+
+            // حفظ التعديل
+            $stmt_save = $pdo->prepare("
+                INSERT INTO answers (session_id, question_id, student_answer, answer_text, matching_answers, 
+                                    correct_answer, is_correct, score, points_earned, max_points, is_graded)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON DUPLICATE KEY UPDATE
+                    student_answer = VALUES(student_answer),
+                    answer_text = VALUES(answer_text),
+                    matching_answers = VALUES(matching_answers),
+                    is_correct = VALUES(is_correct),
+                    score = VALUES(score),
+                    points_earned = VALUES(points_earned),
+                    is_graded = VALUES(is_graded)
+            ");
+            $stmt_save->execute([
+                $session['id'], $question_id, $student_answer, $answer_text, $matching_answers,
+                $question['correct_answer'] ?? $question['correct_answer_text'],
+                $is_correct ? 1 : 0, $is_correct ? 1 : 0, $points_earned, $max_points, $is_graded
+            ]);
+        }
+
+        $pdo->commit();
+        response(true, 'تم حفظ جميع الإجابات بنجاح');
+    } catch (Exception $e) {
+        $pdo->rollBack();
+        response(false, 'حدث خطأ أثناء حفظ الإجابات: ' . $e->getMessage());
+    }
 }
 
 /**

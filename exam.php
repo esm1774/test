@@ -909,7 +909,78 @@ if (!isset($error)) {
                 font-size: 14px;
             }
         }
+
+        /* نظام التنقل السريع */
+        .question-nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #e9ecef;
+        }
+
+        .nav-item {
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: all 0.3s;
+            color: #666;
+        }
+
+        .nav-item:hover {
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-color: transparent;
+        }
+
+        .nav-item.answered {
+            background: #eafff3;
+            border-color: #27ae60;
+            color: #27ae60;
+        }
+
+        .nav-item.answered.active {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+        }
+
+        .nav-status-legend {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 10px;
+            font-size: 12px;
+            color: #666;
+            justify-content: center;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+        }
     </style>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 </head>
 <body>
     <div class="container">
@@ -1017,7 +1088,17 @@ if (!isset($error)) {
             </div>
             
             <!-- شاشة الاختبار -->
-            <div class="card" id="quiz-card" style="display: none;"></div>
+            <div id="quiz-container" style="display: none;">
+                <div class="card" id="nav-card" style="margin-bottom: 15px; padding: 15px;">
+                    <div class="nav-status-legend">
+                        <div class="legend-item"><span class="legend-dot" style="background: white; border: 1px solid #ccc;"></span> متبقي</div>
+                        <div class="legend-item"><span class="legend-dot" style="background: #27ae60;"></span> تمت الإجابة</div>
+                        <div class="legend-item"><span class="legend-dot" style="background: #667eea;"></span> الحالي</div>
+                    </div>
+                    <div class="question-nav-grid" id="question-nav"></div>
+                </div>
+                <div class="card" id="quiz-card"></div>
+            </div>
             
             <!-- شاشة النتيجة -->
             <div class="card" id="result-card" style="display: none;"></div>
@@ -1032,7 +1113,10 @@ if (!isset($error)) {
         let currentQuestion = 0;
         let answers = {};
         let studentData = {};
+        let timerInterval = null;
+        let timeLeft = 0; // بالثواني
         const examSettings = <?php echo json_encode($examSettings); ?>;
+        const examDuration = <?php echo intval($exam['duration'] ?? 30); ?>; // مدة الاختبار بالدقائق من قاعدة البيانات
         
         // عناصر DOM
         const studentFormCard = document.getElementById('student-form-card');
@@ -1040,6 +1124,88 @@ if (!isset($error)) {
         const quizCard = document.getElementById('quiz-card');
         const resultCard = document.getElementById('result-card');
         const formError = document.getElementById('form-error');
+
+        // مفتاح التخزين المحلى الفريد لهذا الاختبار
+        const storageKey = 'exam_progress_' + <?php echo intval($examId); ?>;
+
+        // حفظ التقدم تلقائياً
+        function saveProgress() {
+            const progress = {
+                sessionId: sessionId,
+                questions: questions,
+                currentQuestion: currentQuestion,
+                answers: answers,
+                studentData: studentData,
+                timeLeft: timeLeft,
+                timestamp: new Date().getTime()
+            };
+            localStorage.setItem(storageKey, JSON.stringify(progress));
+            console.log('تم حفظ التقدم تلقائياً');
+        }
+
+        // استعادة التقدم عند تحميل الصفحة
+        function restoreProgress() {
+            const saved = localStorage.getItem(storageKey);
+            if (saved) {
+                try {
+                    const data = JSON.parse(saved);
+                    // التحقق من صلاحية البيانات (لم تمر أكثر من ساعتين مثلاً)
+                    const now = new Date().getTime();
+                    if (now - data.timestamp < 2 * 60 * 60 * 1000) {
+                        sessionId = data.sessionId;
+                        questions = data.questions;
+                        currentQuestion = data.currentQuestion;
+                        answers = data.answers;
+                        studentData = data.studentData;
+                        timeLeft = data.timeLeft; // استعادة الوقت المتبقي
+                        
+                        if (sessionId && questions.length > 0) {
+                            studentFormCard.style.display = 'none';
+                            document.getElementById('quiz-container').style.display = 'block';
+                            startTimer(); // استئناف المؤقت
+                            renderQuestion();
+                            return true;
+                        }
+                    } else {
+                        localStorage.removeItem(storageKey);
+                    }
+                } catch (e) {
+                    console.error('خطأ في استعادة التقدم:', e);
+                }
+            }
+            return false;
+        }
+
+        // مسح التقدم عند الانتهاء
+        function clearProgress() {
+            localStorage.removeItem(storageKey);
+        }
+
+        // حفظ الإجابة في الخادم فوراً (Auto-save)
+        async function saveAnswerToServer(questionId) {
+            const answer = answers[questionId];
+            if (!answer || !sessionId) return;
+
+            try {
+                const response = await fetch('api/api.php?action=submit_answer', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        session_id: sessionId,
+                        question_id: questionId,
+                        student_answer: JSON.stringify(answer)
+                    })
+                });
+                console.log(`تم حفظ الإجابة للسؤال ${questionId} في الخادم`);
+            } catch (error) {
+                console.error('خطأ في الحفظ التلقائي:', error);
+            }
+        }
+
+        // التحقق من وجود تقدم سابق عند تشغيل الصفحة
+        window.addEventListener('load', () => {
+            restoreProgress();
+        });
         
         // نموذج بيانات الطالب
         async function handleFormSubmit() {
@@ -1123,6 +1289,7 @@ if (!isset($error)) {
                 
                 sessionId = data.session_id;
                 questions = data.questions || [];
+                timeLeft = examDuration * 60; // تحويل الدقائق لثواني
                 
                 console.log('عدد الأسئلة:', questions.length);
                 
@@ -1132,14 +1299,19 @@ if (!isset($error)) {
                 
                 console.log('Questions loaded:', questions);
                 
+                // حفظ البيانات لأول مرة
+                saveProgress();
+
                 loadingCard.style.display = 'none';
-                quizCard.style.display = 'block';
+                document.getElementById('quiz-container').style.display = 'block';
+                startTimer();
                 renderQuestion();
                 
             } catch (error) {
                 console.error('خطأ في بدء الاختبار:', error);
                 loadingCard.style.display = 'none';
                 studentFormCard.style.display = 'block';
+                document.getElementById('quiz-container').style.display = 'none';
                 showError('خطأ: ' + error.message);
                 alert('خطأ: ' + error.message);
             }
@@ -1152,6 +1324,8 @@ if (!isset($error)) {
             
             console.log('Rendering question:', question);
             console.log('Question type:', questionType);
+
+            renderNavigator();
             
             let html = `
                 <div class="quiz-header">
@@ -1161,6 +1335,7 @@ if (!isset($error)) {
                             <div class="progress-fill" style="width: ${((currentQuestion + 1) / questions.length) * 100}%"></div>
                         </div>
                     </div>
+                    <div class="timer" id="exam-timer">00:00</div>
                 </div>
                 
                 <div class="question-card">
@@ -1219,6 +1394,75 @@ if (!isset($error)) {
             // تهيئة السحب والإفلات إذا كان سؤال أكمل الفراغ
             if (questionType === 'fill_blank' || questionType === 'fill_blanks') {
                 initDragAndDrop();
+            }
+        }
+
+        // عرض لوحة التنقل
+        function renderNavigator() {
+            const navContainer = document.getElementById('question-nav');
+            let html = '';
+            
+            questions.forEach((q, index) => {
+                const isAnswered = !!answers[q.id];
+                const isActive = currentQuestion === index;
+                const classes = `nav-item ${isAnswered ? 'answered' : ''} ${isActive ? 'active' : ''}`;
+                
+                html += `<div class="${classes}" onclick="goToQuestion(${index})">${index + 1}</div>`;
+            });
+            
+            navContainer.innerHTML = html;
+        }
+
+        // الانتقال لسؤال محدد
+        function goToQuestion(index) {
+            currentQuestion = index;
+            renderQuestion();
+            saveProgress();
+            window.scrollTo(0, 0);
+        }
+
+        // دالة بدء المؤقت
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            
+            updateTimerDisplay(); // عرض أولي
+            
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                
+                if (timeLeft % 30 === 0) saveProgress(); // حفظ الوقت كل 30 ثانية
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    alert('انتهى وقت الاختبار! سيتم إرسال إجاباتك الآن.');
+                    submitExam();
+                }
+                
+                // تنبيه عند بقاء دقيقتين
+                if (timeLeft === 120) {
+                    const timerEl = document.getElementById('exam-timer');
+                    if (timerEl) timerEl.style.color = '#e74c3c';
+                    alert('تنبيه: تبقى دقيقتان فقط على نهاية الاختبار!');
+                }
+            }, 1000);
+        }
+
+        // تحديث عرض المؤقت
+        function updateTimerDisplay() {
+            const timerEl = document.getElementById('exam-timer');
+            if (!timerEl) return;
+            
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            const display = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            timerEl.textContent = display;
+            
+            // تغيير اللون للأحمر في آخر دقيقة
+            if (timeLeft < 60) {
+                timerEl.style.color = '#e74c3c';
+                timerEl.style.animation = 'pulse 1s infinite';
             }
         }
         
@@ -1441,6 +1685,8 @@ if (!isset($error)) {
                 type: 'fill_blank',
                 answer: value
             };
+            saveProgress();
+            saveAnswerToServer(question.id);
         }
         
         // تهيئة السحب والإفلات
@@ -1508,6 +1754,8 @@ if (!isset($error)) {
             
             // حفظ الإجابة
             saveFillBlankAnswers();
+            const question = questions[currentQuestion];
+            saveAnswerToServer(question.id);
         }
         
         // إرجاع كلمة للبنك
@@ -1552,6 +1800,7 @@ if (!isset($error)) {
                 answers: answersList
             };
             
+            saveProgress();
             console.log('Saved fill_blank answers:', answers[question.id]);
         }
         
@@ -1634,6 +1883,8 @@ if (!isset($error)) {
                 left: matchingSelection.left,
                 right: matchingSelection.right
             });
+            saveProgress();
+            saveAnswerToServer(question.id);
             
             // تلوين العناصر المتطابقة
             const leftItems = document.querySelectorAll('#left-column .matching-item');
@@ -1672,6 +1923,13 @@ if (!isset($error)) {
                 type: question.question_type || 'short_answer',
                 answer: value
             };
+            saveProgress();
+            
+            // استخدام Debounce لتقليل عدد الطلبات أثناء الكتابة
+            clearTimeout(window.saveTimeout);
+            window.saveTimeout = setTimeout(() => {
+                saveAnswerToServer(question.id);
+            }, 1000);
         }
         
         // عرض سؤال رفع الملف
@@ -1728,6 +1986,8 @@ if (!isset($error)) {
                 type: 'multiple_choice',
                 answer: letter
             };
+            saveProgress();
+            saveAnswerToServer(question.id);
         }
         
         // اختيار صح أو خطأ
@@ -1743,6 +2003,8 @@ if (!isset($error)) {
                 type: 'true_false',
                 answer: mappedValue
             };
+            saveProgress();
+            saveAnswerToServer(question.id);
         }
         
         // تطبيق الإجابة المحفوظة
@@ -1784,6 +2046,7 @@ if (!isset($error)) {
             if (currentQuestion < questions.length - 1) {
                 currentQuestion++;
                 renderQuestion();
+                saveProgress();
                 window.scrollTo(0, 0);
             }
         }
@@ -1793,30 +2056,42 @@ if (!isset($error)) {
             if (currentQuestion > 0) {
                 currentQuestion--;
                 renderQuestion();
+                saveProgress();
                 window.scrollTo(0, 0);
             }
         }
         
         // إنهاء الاختبار
         async function submitExam() {
-            if (!confirm('هل أنت متأكد من إنهاء الاختبار؟')) return;
+            if (timerInterval) clearInterval(timerInterval);
+            if (timeLeft > 0) {
+                if (!confirm('هل أنت متأكد من إنهاء الاختبار؟')) {
+                    startTimer(); // إعادة تشغيل المؤقت إذا ألغى الطالب
+                    return;
+                }
+            }
             
             quizCard.innerHTML = '<div class="loading"><div class="spinner"></div><p>جاري إرسال الإجابات...</p></div>';
             
             try {
-                // إرسال كل إجابة
+                // تحويل الإجابات إلى مصفوفة للإرسال الدفعي
+                const answersList = [];
                 for (const questionId in answers) {
-                    const answer = answers[questionId];
-                    await fetch('api/api.php?action=submit_answer', {
-                        method: 'POST',
-                        headers: {'Content-Type': 'application/json'},
-                        body: JSON.stringify({
-                            session_id: sessionId,
-                            question_id: questionId,
-                            student_answer: JSON.stringify(answer)
-                        })
+                    answersList.push({
+                        question_id: questionId,
+                        student_answer: JSON.stringify(answers[questionId])
                     });
                 }
+
+                // إرسال جميع الإجابات في طلب واحد
+                await fetch('api/api.php?action=submit_all_answers', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        session_id: sessionId,
+                        answers: answersList
+                    })
+                });
                 
                 // إنهاء الجلسة
                 const response = await fetch('api/api.php?action=end_session', {
@@ -1825,25 +2100,59 @@ if (!isset($error)) {
                     body: JSON.stringify({ session_id: sessionId })
                 });
                 
+                // مسح التقدم من التخزين المحلي عند النجاح
+                clearProgress();
+
                 const data = await response.json();
                 
                 quizCard.style.display = 'none';
                 resultCard.style.display = 'block';
                 
+                // إطلاق القصاصات الملونة احتفالاً بإنهاء الاختبار
+                if (typeof confetti === 'function') {
+                    confetti({
+                        particleCount: 150,
+                        spread: 70,
+                        origin: { y: 0.6 },
+                        colors: ['#667eea', '#764ba2', '#27ae60', '#ffc107']
+                    });
+                }
+
                 if (examSettings.show_result) {
-                    resultCard.innerHTML = `
-                        <div class="result-card">
-                            <div class="result-icon">✅</div>
-                            <h2 class="result-title">تم إنهاء الاختبار</h2>
-                            <p class="result-message">شكراً لك على إكمال الاختبار</p>
-                            <div class="result-score">${data.total_score || 0} / ${data.max_score || 0}</div>
-                            <div class="result-percentage">${data.percentage || 0}%</div>
-                            <div class="student-info">
-                                <p><strong>الاسم:</strong> ${studentData.name}</p>
-                                <p><strong>الاختبار:</strong> <?php echo htmlspecialchars($exam['name']); ?></p>
+                    if (data.is_fully_graded) {
+                        // إذا كان الاختبار مصححاً بالكامل (تلقائياً)
+                        resultCard.innerHTML = `
+                            <div class="result-card">
+                                <div class="result-icon">✅</div>
+                                <h2 class="result-title">تم إنهاء الاختبار بنجاح</h2>
+                                <p class="result-message">شكراً لك على إكمال الاختبار، إليك نتيجتك:</p>
+                                <div class="result-score">${data.total_score || 0} / ${data.max_score || 0}</div>
+                                <div class="result-percentage">${data.percentage || 0}%</div>
+                                <div class="student-info">
+                                    <p><strong>الاسم:</strong> ${studentData.name}</p>
+                                    <p><strong>الاختبار:</strong> <?php echo htmlspecialchars($exam['name']); ?></p>
+                                </div>
                             </div>
-                        </div>
-                    `;
+                        `;
+                    } else {
+                        // إذا كان هناك أسئلة تتطلب تصحيحاً يدوياً
+                        resultCard.innerHTML = `
+                            <div class="result-card">
+                                <div class="result-icon">⏳</div>
+                                <h2 class="result-title">تم استلام إجاباتك بنجاح</h2>
+                                <p class="result-message">شكراً لك، لقد أكملت تقديم الاختبار.</p>
+                                <div class="alert alert-info" style="background: #eef2ff; color: #4f46e5; border: 1px solid #c7d2fe; padding: 20px; border-radius: 12px; margin: 25px 0; text-align: center;">
+                                    <p style="font-weight: bold; margin-bottom: 5px;">ملاحظة الهامة:</p>
+                                    <p>يحتوي هذا الاختبار على أسئلة مقالية تتطلب مراجعة وتصحيحاً يدوياً من قِبل المعلم. سيتم إظهار نتيجتك النهائية فور انتهاء المعلم من رصد الدرجات.</p>
+                                </div>
+                                <div class="student-info">
+                                    <p><strong>الاسم:</strong> ${studentData.name}</p>
+                                    <p><strong>الاختبار:</strong> <?php echo htmlspecialchars($exam['name']); ?></p>
+                                    <p><strong>الحالة:</strong> <span style="color: #f39c12; font-weight: bold;">بانتظار مراجعة المعلم</span></p>
+                                </div>
+                            </div>
+                        `;
+                    }
                 } else {
                     resultCard.innerHTML = `
                         <div class="result-card">
