@@ -1,0 +1,12 @@
+# حماية مجلد رفع ملفات الطلاب
+Options -Indexes
+<FilesMatch '\.(php|php5|phtml|phps)$'>
+    Order Deny,Allow
+    Deny from all
+</FilesMatch>
+
+# السماح بالوصول للصور والملفات المسموحة فقط
+<FilesMatch '\.(jpg|jpeg|png|gif|pdf|doc|docx)$'>
+    Order Allow,Deny
+    Allow from all
+</FilesMatch>

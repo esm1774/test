@@ -1,0 +1,11 @@
+# منع تنفيذ ملفات PHP في مجلد الرفع
+<FilesMatch "\.php$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# السماح فقط بالصور
+<FilesMatch "\.(jpg|jpeg|png|gif|webp)$">
+    Order Allow,Deny
+    Allow from all
+</FilesMatch>

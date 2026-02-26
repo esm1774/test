@@ -1,0 +1,498 @@
+/* ======================================
+   القوائم المتجاوبة - Responsive Menu
+   ====================================== */
+
+/* الهيدر الرئيسي */
+.main-header {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.header-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    height: 60px;
+}
+
+/* الشعار */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.logo-icon {
+    font-size: 1.8rem;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.logo-title {
+    font-size: 1.1rem;
+}
+
+.logo-subtitle {
+    font-size: 0.7rem;
+    opacity: 0.8;
+    font-weight: normal;
+}
+
+/* القائمة الرئيسية - Desktop */
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.nav-link:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+.nav-link.active {
+    background: rgba(255,255,255,0.25);
+}
+
+.nav-link i, .nav-link .nav-icon {
+    font-size: 1rem;
+}
+
+/* معلومات المستخدم */
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: white;
+}
+
+.user-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    font-size: 0.85rem;
+}
+
+.user-avatar {
+    width: 30px;
+    height: 30px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logout-btn {
+    color: white;
+    text-decoration: none;
+    padding: 6px 12px;
+    background: rgba(220,53,69,0.8);
+    border-radius: 6px;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    background: rgba(220,53,69,1);
+}
+
+/* زر القائمة للموبايل */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.menu-toggle:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+/* القائمة الجانبية للموبايل */
+.mobile-sidebar {
+    display: none;
+    position: fixed;
+    top: 0;
+    right: -300px;
+    width: 280px;
+    height: 100vh;
+    background: linear-gradient(180deg, #1e3c72 0%, #2a5298 100%);
+    z-index: 2000;
+    transition: right 0.3s ease;
+    box-shadow: -5px 0 20px rgba(0,0,0,0.3);
+    overflow-y: auto;
+}
+
+.mobile-sidebar.active {
+    right: 0;
+}
+
+.sidebar-header {
+    padding: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sidebar-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.sidebar-close:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+.sidebar-user {
+    padding: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
+    color: white;
+}
+
+.sidebar-avatar {
+    width: 60px;
+    height: 60px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+    font-size: 1.5rem;
+}
+
+.sidebar-username {
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.sidebar-role {
+    font-size: 0.8rem;
+    opacity: 0.8;
+    margin-top: 5px;
+}
+
+.sidebar-nav {
+    padding: 15px 10px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    text-decoration: none;
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin-bottom: 5px;
+    transition: all 0.3s ease;
+}
+
+.sidebar-link:hover {
+    background: rgba(255,255,255,0.15);
+}
+
+.sidebar-link.active {
+    background: rgba(255,255,255,0.2);
+}
+
+.sidebar-link i, .sidebar-link .link-icon {
+    font-size: 1.2rem;
+    width: 25px;
+    text-align: center;
+}
+
+.sidebar-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.1);
+    margin: 15px 10px;
+}
+
+.sidebar-logout {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    text-decoration: none;
+    padding: 12px 15px;
+    margin: 10px;
+    background: rgba(220,53,69,0.8);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.sidebar-logout:hover {
+    background: rgba(220,53,69,1);
+}
+
+/* الأوفرلاي */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1500;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.sidebar-overlay.active {
+    display: block;
+    opacity: 1;
+}
+
+/* Bottom Navigation للموبايل */
+.bottom-nav {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    z-index: 1000;
+    padding: 8px 0;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom));
+}
+
+.bottom-nav-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.bottom-nav-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #666;
+    padding: 5px 15px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    min-width: 60px;
+}
+
+.bottom-nav-link:hover,
+.bottom-nav-link.active {
+    color: #1e3c72;
+    background: rgba(30, 60, 114, 0.1);
+}
+
+.bottom-nav-link i,
+.bottom-nav-link .nav-icon {
+    font-size: 1.3rem;
+    margin-bottom: 3px;
+}
+
+.bottom-nav-link span {
+    font-size: 0.7rem;
+}
+
+/* ======================================
+   Responsive Styles
+   ====================================== */
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .nav-link span {
+        display: none;
+    }
+    
+    .nav-link {
+        padding: 10px;
+    }
+    
+    .nav-link i, .nav-link .nav-icon {
+        font-size: 1.2rem;
+    }
+    
+    .user-name span {
+        display: none;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .main-nav {
+        display: none;
+    }
+    
+    .user-info {
+        display: none;
+    }
+    
+    .menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .mobile-sidebar {
+        display: block;
+    }
+    
+    .bottom-nav {
+        display: block;
+    }
+    
+    /* إضافة مسافة للـ Bottom Nav */
+    body {
+        padding-bottom: 70px;
+    }
+    
+    .header-container {
+        height: 55px;
+    }
+    
+    .logo-subtitle {
+        display: none;
+    }
+    
+    .logo-title {
+        font-size: 1rem;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+    .header-container {
+        padding: 0 10px;
+    }
+    
+    .logo-text {
+        display: none;
+    }
+    
+    .logo-icon {
+        font-size: 2rem;
+    }
+}
+
+/* ======================================
+   تحسينات إضافية
+   ====================================== */
+
+/* تأثيرات الحركة */
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.mobile-sidebar.active {
+    animation: slideIn 0.3s ease;
+}
+
+/* Badge للإشعارات */
+.nav-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #dc3545;
+    color: white;
+    font-size: 0.65rem;
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.nav-link {
+    position: relative;
+}
+
+/* تحسين الـ Focus للـ Accessibility */
+.nav-link:focus,
+.sidebar-link:focus,
+.bottom-nav-link:focus {
+    outline: 2px solid rgba(255,255,255,0.5);
+    outline-offset: 2px;
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .bottom-nav {
+        background: #1a1a1a;
+    }
+    
+    .bottom-nav-link {
+        color: #aaa;
+    }
+    
+    .bottom-nav-link:hover,
+    .bottom-nav-link.active {
+        color: #4dabf7;
+        background: rgba(77, 171, 247, 0.1);
+    }
+}
+
+/* Print - إخفاء القوائم عند الطباعة */
+@media print {
+    .main-header,
+    .mobile-sidebar,
+    .sidebar-overlay,
+    .bottom-nav {
+        display: none !important;
+    }
+    
+    body {
+        padding-bottom: 0 !important;
+    }
+}
