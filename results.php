@@ -219,169 +219,175 @@ $questionTypes = [
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>النتائج والتقارير - نظام الاختبارات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        :root {
+            --primary-yellow: #ffcc00;
+            --secondary-yellow: #ffb300;
+            --dark-bg: #0f0f0f;
+            --card-bg: #1a1a1a;
+            --text-white: #ffffff;
+            --text-muted: #aaaaaa;
+            --border-color: rgba(255, 204, 0, 0.1);
+        }
+
         * {
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+            font-family: 'Tajawal', sans-serif;
         }
         
         body {
             margin: 0;
             padding: 0;
-            background: #f0f2f5;
+            background: var(--dark-bg);
+            color: var(--text-white);
             min-height: 100vh;
         }
         
         .header {
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            background: #000;
             color: white;
-            padding: 15px 30px;
+            padding: 20px 30px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
+            border-bottom: 2px solid var(--primary-yellow);
         }
         
         .header h1 {
             margin: 0;
             font-size: 1.5rem;
+            color: var(--primary-yellow);
         }
         
         .header-links a {
             color: white;
             text-decoration: none;
-            margin-right: 20px;
-            padding: 8px 16px;
-            border-radius: 5px;
-            transition: background 0.3s;
+            margin-right: 15px;
+            padding: 10px 18px;
+            border-radius: 10px;
+            transition: 0.3s;
+            background: rgba(255, 255, 255, 0.05);
+            font-size: 0.9rem;
         }
         
         .header-links a:hover {
-            background: rgba(255,255,255,0.2);
+            background: var(--primary-yellow);
+            color: #000;
         }
         
         .container {
             max-width: 1400px;
             margin: 0 auto;
-            padding: 20px;
+            padding: 30px;
         }
         
         /* Stats Cards */
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 20px;
-            margin-bottom: 30px;
+            margin-bottom: 40px;
         }
         
         .stat-card {
-            background: white;
-            border-radius: 15px;
-            padding: 25px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
             text-align: center;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+            transition: 0.3s;
         }
         
+        .stat-card:hover { transform: translateY(-5px); }
+        
         .stat-card .icon {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--primary-yellow);
         }
         
         .stat-card .value {
-            font-size: 2rem;
-            font-weight: bold;
-            color: #1e3c72;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: white;
         }
         
         .stat-card .label {
-            color: #666;
-            margin-top: 5px;
+            color: var(--text-muted);
+            margin-top: 8px;
         }
         
         .stat-card.warning {
-            background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
-            color: white;
-        }
-        
-        .stat-card.warning .value,
-        .stat-card.warning .label {
-            color: white;
+            border-bottom: 4px solid #e74c3c;
         }
         
         /* Filters */
         .filters {
-            background: white;
-            border-radius: 15px;
-            padding: 20px;
-            margin-bottom: 20px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
             display: flex;
             gap: 15px;
             flex-wrap: wrap;
             align-items: center;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
         }
         
         .filters select {
-            padding: 10px 15px;
-            border: 2px solid #e9ecef;
-            border-radius: 8px;
+            padding: 12px 20px;
+            background: #111;
+            border: 1px solid #333;
+            border-radius: 12px;
+            color: white;
             font-size: 1rem;
-            min-width: 180px;
-        }
-        
-        .filters select:focus {
-            outline: none;
-            border-color: #667eea;
+            min-width: 200px;
         }
         
         .btn {
-            padding: 10px 20px;
+            padding: 12px 24px;
             border: none;
-            border-radius: 8px;
+            border-radius: 12px;
             cursor: pointer;
             font-size: 0.95rem;
+            font-weight: 700;
             transition: all 0.3s;
             text-decoration: none;
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
         }
         
         .btn-primary {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            background: var(--primary-yellow);
+            color: #000;
         }
         
-        .btn-success {
-            background: #28a745;
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
             color: white;
-        }
-        
-        .btn-warning {
-            background: #ffc107;
-            color: #333;
         }
         
         .btn-danger {
-            background: #dc3545;
+            background: #ff4444;
             color: white;
         }
         
-        .btn-sm {
-            padding: 6px 12px;
-            font-size: 0.85rem;
-        }
+        .btn-sm { padding: 8px 16px; font-size: 0.85rem; }
         
         .btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            box-shadow: 0 5px 15px rgba(255, 204, 0, 0.2);
         }
         
         /* Table */
         .table-container {
-            background: white;
-            border-radius: 15px;
-            padding: 20px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid var(--border-color);
             overflow-x: auto;
         }
         
@@ -391,306 +397,76 @@ $questionTypes = [
         }
         
         th, td {
-            padding: 12px 15px;
+            padding: 18px 20px;
             text-align: right;
-            border-bottom: 1px solid #e9ecef;
+            border-bottom: 1px solid #222;
         }
         
         th {
-            background: #f8f9fa;
-            font-weight: bold;
-            color: #333;
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--primary-yellow);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
         }
         
-        tr:hover {
-            background: #f8f9fa;
-        }
+        tr:hover { background: rgba(255, 204, 0, 0.02); }
         
         /* Badges */
         .badge {
             display: inline-block;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: bold;
-        }
-        
-        .badge-success { background: #d4edda; color: #155724; }
-        .badge-warning { background: #fff3cd; color: #856404; }
-        .badge-danger { background: #f8d7da; color: #721c24; }
-        .badge-info { background: #d1ecf1; color: #0c5460; }
-        
-        /* Progress Bar */
-        .progress-mini {
-            width: 100px;
-            height: 8px;
-            background: #e9ecef;
+            padding: 6px 14px;
             border-radius: 10px;
-            overflow: hidden;
-            display: inline-block;
-            vertical-align: middle;
-            margin-right: 10px;
+            font-size: 0.8rem;
+            font-weight: 800;
         }
         
-        .progress-mini .fill {
-            height: 100%;
-            transition: width 0.3s;
-        }
-        
-        .progress-mini .fill.success { background: #28a745; }
-        .progress-mini .fill.warning { background: #ffc107; }
-        .progress-mini .fill.danger { background: #dc3545; }
+        .badge-success { background: rgba(0, 200, 81, 0.2); color: #00c851; }
+        .badge-warning { background: rgba(255, 204, 0, 0.2); color: var(--primary-yellow); }
+        .badge-danger { background: rgba(255, 68, 68, 0.2); color: #ff4444; }
         
         /* Modal */
         .modal {
             display: none;
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.5);
-            z-index: 1000;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
             align-items: center;
             justify-content: center;
             padding: 20px;
         }
         
-        .modal.active {
-            display: flex;
-        }
+        .modal.active { display: flex; }
         
         .modal-content {
-            background: white;
-            border-radius: 20px;
+            background: var(--card-bg);
+            border-radius: 24px;
             width: 100%;
-            max-width: 900px;
+            max-width: 1000px;
             max-height: 90vh;
             overflow-y: auto;
-            padding: 30px;
+            padding: 40px;
+            border: 1px solid var(--border-color);
         }
         
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 25px;
-            padding-bottom: 15px;
-            border-bottom: 2px solid #e9ecef;
-        }
+        .modal-header h2 { color: var(--primary-yellow); font-weight: 800; }
         
-        .modal-header h2 {
-            margin: 0;
-            color: #1e3c72;
-        }
-        
-        .close-btn {
-            background: #dc3545;
-            color: white;
-            border: none;
-            width: 35px;
-            height: 35px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 1.2rem;
-        }
-        
-        /* Student Info */
-        .student-info {
-            background: #f8f9fa;
-            padding: 20px;
-            border-radius: 15px;
-            margin-bottom: 25px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-        }
-        
-        .student-info .info-item {
-            text-align: center;
-        }
-        
-        .student-info .label {
-            color: #666;
-            font-size: 0.9rem;
-        }
-        
-        .student-info .value {
-            font-weight: bold;
-            font-size: 1.1rem;
-            color: #333;
-        }
-        
-        /* Answer Card */
         .answer-card {
-            background: #f8f9fa;
+            background: #111;
             border-radius: 15px;
-            padding: 20px;
-            margin-bottom: 15px;
-            border: 2px solid #e9ecef;
-        }
-        
-        .answer-card.correct {
-            border-color: #28a745;
-            background: rgba(40, 167, 69, 0.05);
-        }
-        
-        .answer-card.wrong {
-            border-color: #dc3545;
-            background: rgba(220, 53, 69, 0.05);
-        }
-        
-        .answer-card.needs-grading {
-            border-color: #ffc107;
-            background: rgba(255, 193, 7, 0.1);
-        }
-        
-        .answer-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-        }
-        
-        .question-number {
-            font-weight: bold;
-            color: #1e3c72;
-        }
-        
-        .question-text {
-            font-size: 1.1rem;
-            margin-bottom: 15px;
-            line-height: 1.8;
-        }
-        
-        .options-review {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin-bottom: 15px;
-        }
-        
-        .option-review {
-            padding: 10px 15px;
-            border-radius: 8px;
-            background: white;
-            border: 1px solid #e9ecef;
-        }
-        
-        .option-review.correct-answer {
-            background: #d4edda;
-            border-color: #28a745;
-        }
-        
-        .option-review.student-answer {
-            border: 2px solid #007bff;
-        }
-        
-        .option-review.student-answer.wrong {
-            background: #f8d7da;
-            border-color: #dc3545;
-        }
-        
-        .essay-answer {
-            background: white;
-            padding: 15px;
-            border-radius: 10px;
-            border: 1px solid #e9ecef;
-            margin-bottom: 15px;
-        }
-        
-        .essay-answer h4 {
-            margin: 0 0 10px 0;
-            color: #666;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid #333;
         }
         
         .grading-form {
-            background: #fff3cd;
-            padding: 15px;
-            border-radius: 10px;
-            margin-top: 15px;
-        }
-        
-        .grading-form h4 {
-            margin: 0 0 15px 0;
-            color: #856404;
-        }
-        
-        .grading-form .form-row {
-            display: flex;
-            gap: 15px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-        
-        .grading-form input[type="number"] {
-            width: 100px;
-            padding: 8px;
-            border: 2px solid #e9ecef;
-            border-radius: 8px;
-            font-size: 1rem;
-        }
-        
-        .grading-form textarea {
-            width: 100%;
-            padding: 10px;
-            border: 2px solid #e9ecef;
-            border-radius: 8px;
-            margin-top: 10px;
-            font-size: 1rem;
-        }
-        
-        /* Score Summary */
-        .score-summary {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 25px;
-            border-radius: 15px;
-            text-align: center;
-            margin-top: 20px;
-        }
-        
-        .score-summary .score {
-            font-size: 2.5rem;
-            font-weight: bold;
-        }
-        
-        .score-summary .percentage {
-            font-size: 1.5rem;
-            opacity: 0.9;
-        }
-        
-        /* Empty State */
-        .empty-state {
-            text-align: center;
-            padding: 60px 20px;
-            color: #666;
-        }
-        
-        .empty-state .icon {
-            font-size: 4rem;
-            margin-bottom: 20px;
-        }
-        
-        /* Responsive */
-        @media (max-width: 768px) {
-            .header {
-                flex-direction: column;
-                text-align: center;
-            }
-            
-            .filters {
-                flex-direction: column;
-            }
-            
-            .filters select {
-                width: 100%;
-            }
-            
-            th, td {
-                padding: 8px 10px;
-                font-size: 0.85rem;
-            }
+            background: rgba(255, 204, 0, 0.05);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--primary-yellow);
         }
     </style>
 </head>
@@ -700,14 +476,14 @@ $currentPage = 'results'; // غيّر الاسم حسب الصفحة
 include 'includes/responsive_header.php';
 ?>
     <div class="header">
-        <h1>📊 النتائج والتقارير</h1>
+        <h1><i class="fas fa-chart-line"></i> النتائج والتقارير</h1>
         <div class="header-links">
-            <a href="index.php">🏠 الرئيسية</a>
-            <a href="admin.php">⚙️ لوحة التحكم</a>
+            <a href="index.php"><i class="fas fa-home"></i> الرئيسية</a>
+            <a href="admin.php"><i class="fas fa-user-shield"></i> لوحة التحكم</a>
             <?php if ($is_admin): ?>
-            <a href="teachers.php">👥 المعلمين</a>
+            <a href="teachers.php"><i class="fas fa-users-cog"></i> المعلمين</a>
             <?php endif; ?>
-            <a href="logout.php">🚪 خروج</a>
+            <a href="logout.php" style="background: rgba(255, 68, 68, 0.2); color: #ff4444;"><i class="fas fa-sign-out-alt"></i> خروج</a>
         </div>
     </div>
     
@@ -728,58 +504,50 @@ include 'includes/responsive_header.php';
         <?php endif; ?>
         
         <!-- تحليل وتصدير احترافي -->
-        <div class="filters" style="margin-bottom: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 25px; border-radius: 15px;">
-            <div style="color: white; width: 100%; margin-bottom: 15px;">
-                <h3 style="margin: 0 0 5px 0; font-size: 1.3rem;">📊 تقارير وتحليل النتائج</h3>
-                <p style="margin: 0; opacity: 0.9; font-size: 0.9rem;">تقارير احترافية مع رسوم بيانية للطباعة والتصدير</p>
+        <div class="filters" style="margin-bottom: 30px; background: linear-gradient(135deg, #1a1a1a 0%, #000 100%); padding: 30px; border-radius: 20px; border: 1px solid var(--primary-yellow); position: relative; overflow: hidden;">
+            <div style="position: absolute; top: -10px; left: -10px; font-size: 5rem; color: rgba(255, 204, 0, 0.05); transform: rotate(-15deg);"><i class="fas fa-file-invoice"></i></div>
+            <div style="color: white; width: 100%; margin-bottom: 20px; position: relative; z-index: 1;">
+                <h3 style="margin: 0 0 8px 0; font-size: 1.5rem; color: var(--primary-yellow); font-weight: 800;"><i class="fas fa-magic"></i> ذكاء الأعمال والتقارير</h3>
+                <p style="margin: 0; opacity: 0.8; font-size: 1rem;">قم بتحليل نتائج الطلاب وإصدار تقارير احترافية بضغطة زر</p>
             </div>
-            <select id="exportExamSelect" style="padding: 12px 20px; border-radius: 10px; border: none; font-size: 14px; min-width: 300px; background: white;">
-                <option value="">-- اختر الاختبار للتحليل --</option>
-                <?php foreach ($exams as $exp): ?>
-                <option value="<?= $exp['id'] ?>"><?= htmlspecialchars($exp['subject_name'] . ' - ' . $exp['name']) ?></option>
-                <?php endforeach; ?>
-            </select>
-            <button onclick="openProfessionalReport()" class="btn" style="background: white; color: #667eea; font-weight: 600; padding: 12px 25px;">
-                📊 تقرير احترافي للطباعة
-            </button>
-            <button onclick="openAnalysis()" class="btn" style="background: rgba(255,255,255,0.2); color: white; padding: 12px 25px;">
-                📈 عرض التحليل
-            </button>
-            <button onclick="exportExcel()" class="btn" style="background: rgba(255,255,255,0.2); color: white; padding: 12px 25px;">
-                📥 تحميل Excel
-            </button>
-            <?php if ($is_admin): ?>
-            <button onclick="confirmDeleteAllExam()" class="btn" style="background: #dc3545; color: white; padding: 12px 25px;">
-                🗑️ حذف جميع نتائج الاختبار
-            </button>
-            <?php endif; ?>
+            <div style="display: flex; gap: 15px; flex-wrap: wrap; width: 100%; position: relative; z-index: 1;">
+                <select id="exportExamSelect" style="padding: 14px 25px; border-radius: 12px; border: 1px solid #333; font-size: 15px; min-width: 350px; background: #111; color: white;">
+                    <option value="">-- اختر الاختبار المستهدف للتحليل --</option>
+                    <?php foreach ($exams as $exp): ?>
+                    <option value="<?= $exp['id'] ?>"><?= htmlspecialchars($exp['subject_name'] . ' - ' . $exp['name']) ?></option>
+                    <?php endforeach; ?>
+                </select>
+                <button onclick="openProfessionalReport()" class="btn btn-primary">
+                    <i class="fas fa-print"></i> تقرير (PDF)
+                </button>
+                <button onclick="openAnalysis()" class="btn btn-secondary">
+                    <i class="fas fa-chart-line"></i> التحليل البياني
+                </button>
+                <button onclick="exportExcel()" class="btn btn-secondary">
+                    <i class="fas fa-file-excel"></i> Excel
+                </button>
+                <?php if ($is_admin): ?>
+                <button onclick="confirmDeleteAllExam()" class="btn btn-danger" style="margin-right: auto;">
+                    <i class="fas fa-trash-alt"></i> تصفير النتائج
+                </button>
+                <?php endif; ?>
+            </div>
         </div>
         
         <script>
         function openProfessionalReport() {
             const examId = document.getElementById('exportExamSelect').value;
-            if (!examId) {
-                alert('يرجى اختيار الاختبار أولاً');
-                return;
-            }
+            if (!examId) { alert('يرجى اختيار الاختبار أولاً'); return; }
             window.open('report.php?exam_id=' + examId, '_blank');
         }
-        
         function openAnalysis() {
             const examId = document.getElementById('exportExamSelect').value;
-            if (!examId) {
-                alert('يرجى اختيار الاختبار أولاً');
-                return;
-            }
+            if (!examId) { alert('يرجى اختيار الاختبار أولاً'); return; }
             window.open('export_excel.php?exam_id=' + examId + '&type=view', '_blank');
         }
-        
         function exportExcel() {
             const examId = document.getElementById('exportExamSelect').value;
-            if (!examId) {
-                alert('يرجى اختيار الاختبار أولاً');
-                return;
-            }
+            if (!examId) { alert('يرجى اختيار الاختبار أولاً'); return; }
             window.location.href = 'report.php?exam_id=' + examId + '&type=excel';
         }
         </script>
@@ -787,34 +555,35 @@ include 'includes/responsive_header.php';
         <!-- الإحصائيات -->
         <div class="stats-grid">
             <div class="stat-card">
-                <div class="icon">📝</div>
+                <div class="icon"><i class="fas fa-clipboard-check"></i></div>
                 <div class="value"><?php echo $stats['total_sessions'] ?? 0; ?></div>
-                <div class="label">إجمالي الاختبارات</div>
+                <div class="label">إجمالي المختبرين</div>
             </div>
             
             <div class="stat-card">
-                <div class="icon">📈</div>
+                <div class="icon"><i class="fas fa-percentage"></i></div>
                 <div class="value"><?php echo round($stats['avg_percentage'] ?? 0, 1); ?>%</div>
-                <div class="label">متوسط الدرجات</div>
+                <div class="label">متوسط التحصيل</div>
             </div>
             
             <div class="stat-card">
-                <div class="icon">🏆</div>
+                <div class="icon"><i class="fas fa-star" style="color: #ffcc00;"></i></div>
                 <div class="value"><?php echo round($stats['max_percentage'] ?? 0, 1); ?>%</div>
                 <div class="label">أعلى درجة</div>
             </div>
             
             <?php if (($stats['needs_grading'] ?? 0) > 0): ?>
-            <div class="stat-card warning">
-                <div class="icon">⏳</div>
-                <div class="value"><?php echo $stats['needs_grading']; ?></div>
-                <div class="label">بانتظار التصحيح</div>
+            <div class="stat-card warning" style="background: rgba(255, 68, 68, 0.1); border-color: #ff4444;">
+                <div class="icon"><i class="fas fa-exclamation-triangle" style="color: #ff4444;"></i></div>
+                <div class="value" style="color: #ff4444;"><?php echo $stats['needs_grading']; ?></div>
+                <div class="label" style="color: #ff4444;">بانتظار التصحيح</div>
             </div>
             <?php endif; ?>
         </div>
         
         <!-- الفلاتر -->
-        <div class="filters">
+        <div class="filters" style="background: #111; border: 1px solid #222;">
+            <div style="font-weight: 700; color: var(--primary-yellow); margin-right: 10px;"><i class="fas fa-filter"></i> تصفية سريعة:</div>
             <select id="filterExam" onchange="applyFilters()">
                 <option value="">جميع الاختبارات</option>
                 <?php foreach ($exams as $exam): ?>
@@ -839,7 +608,7 @@ include 'includes/responsive_header.php';
                 <option value="graded" <?php echo $filter_status === 'graded' ? 'selected' : ''; ?>>مصحح</option>
             </select>
             
-            <button class="btn btn-primary" onclick="exportCSV()">📥 تصدير CSV</button>
+            <button class="btn btn-secondary" onclick="exportCSV()"><i class="fas fa-download"></i> تصدير البيانات</button>
         </div>
         
         <!-- جدول النتائج -->
@@ -882,34 +651,36 @@ include 'includes/responsive_header.php';
                             </div>
                             <?php echo round($percentage, 1); ?>%
                         </td>
-                        <td>
-                            <?php if ($result['is_fully_graded']): ?>
-                                <span class="badge badge-success">✓ مصحح</span>
-                            <?php else: ?>
-                                <span class="badge badge-warning">⏳ بانتظار التصحيح</span>
-                            <?php endif; ?>
-                        </td>
-                        <td><?php echo date('Y/m/d H:i', strtotime($result['start_time'])); ?></td>
-                        <td>
-                            <button class="btn btn-primary btn-sm" onclick="viewDetails('<?php echo $result['session_id']; ?>')">
-                                👁️ التفاصيل
-                            </button>
-                            <?php if (!$result['is_fully_graded']): ?>
-                            <button class="btn btn-warning btn-sm" onclick="viewDetails('<?php echo $result['session_id']; ?>')">
-                                ✏️ تصحيح
-                            </button>
-                            <?php endif; ?>
-                            <?php if ($is_admin): ?>
-                            <button class="btn btn-success btn-sm" onclick="openEditModal(<?= $result['id'] ?>, '<?= htmlspecialchars(addslashes($result['student_name'])) ?>', <?= $result['class_id'] ?>, <?= round($result['total_points'], 1) ?>, <?= round($result['max_points'], 1) ?>)">
-                                ✏️ تعديل
-                            </button>
-                            <button class="btn btn-danger btn-sm" onclick="confirmDelete(<?= $result['id'] ?>, '<?= htmlspecialchars(addslashes($result['student_name'])) ?>')">
-                                🗑️ حذف
-                            </button>
-                            <?php endif; ?>
-                        </td>
-                    </tr>
-                    <?php endforeach; ?>
+                         <td>
+                             <?php if ($result['is_fully_graded']): ?>
+                                 <span class="badge badge-success"><i class="fas fa-check-circle"></i> تم التصحيح</span>
+                             <?php else: ?>
+                                 <span class="badge badge-warning"><i class="fas fa-hourglass-half"></i> معلق</span>
+                             <?php endif; ?>
+                         </td>
+                         <td><?php echo date('Y/m/d H:i', strtotime($result['start_time'])); ?></td>
+                         <td>
+                             <div style="display: flex; gap: 5px;">
+                                 <button class="btn btn-secondary btn-sm" onclick="viewDetails('<?php echo $result['session_id']; ?>')" title="عرض الإجابات">
+                                     <i class="fas fa-eye"></i>
+                                 </button>
+                                 <?php if (!$result['is_fully_graded']): ?>
+                                 <button class="btn btn-primary btn-sm" onclick="viewDetails('<?php echo $result['session_id']; ?>')" title="بدء التصحيح">
+                                     <i class="fas fa-pen-nib"></i>
+                                 </button>
+                                 <?php endif; ?>
+                                 <?php if ($is_admin): ?>
+                                 <button class="btn btn-secondary btn-sm" onclick="openEditModal(<?= $result['id'] ?>, '<?= htmlspecialchars(addslashes($result['student_name'])) ?>', <?= $result['class_id'] ?>, <?= round($result['total_points'], 1) ?>, <?= round($result['max_points'], 1) ?>)" title="تعديل يدوي">
+                                     <i class="fas fa-edit"></i>
+                                 </button>
+                                 <button class="btn btn-danger btn-sm" onclick="confirmDelete(<?= $result['id'] ?>, '<?= htmlspecialchars(addslashes($result['student_name'])) ?>')" title="حذف النتيجة">
+                                     <i class="fas fa-trash"></i>
+                                 </button>
+                                 <?php endif; ?>
+                             </div>
+                         </td>
+                     </tr>
+                     <?php endforeach; ?>
                 </tbody>
             </table>
             <?php else: ?>

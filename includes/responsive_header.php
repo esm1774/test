@@ -67,14 +67,15 @@ $userRole = $isAdmin ? 'مدير النظام' : 'معلم';
     left: 0;
     right: 0;
     height: 60px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
+    background: #000;
+    color: #ffcc00;
     z-index: 9999;
-    box-shadow: 0 2px 15px rgba(0,0,0,0.2);
+    box-shadow: 0 2px 15px rgba(0,0,0,0.4);
     padding: 0 15px;
     align-items: center;
     justify-content: space-between;
     direction: rtl;
+    border-bottom: 2px solid #ffcc00;
 }
 
 @media (max-width: 1024px) {
@@ -91,27 +92,14 @@ $userRole = $isAdmin ? 'مدير النظام' : 'معلم';
     font-weight: bold;
 }
 
-.mobile-header-new .header-logo-new span {
-    font-size: 24px;
-}
-
 .mobile-header-new .menu-toggle-new {
-    background: rgba(255,255,255,0.2);
-    border: none;
-    color: white;
+    background: rgba(255, 204, 0, 0.15);
+    border: 1px solid rgba(255, 204, 0, 0.4);
+    color: #ffcc00;
     width: 44px;
     height: 44px;
     border-radius: 12px;
     font-size: 24px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.3s ease;
-}
-
-.mobile-header-new .menu-toggle-new:hover {
-    background: rgba(255,255,255,0.3);
 }
 
 /* ========================================
@@ -124,7 +112,8 @@ $userRole = $isAdmin ? 'مدير النظام' : 'معلم';
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(0,0,0,0.5);
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(4px);
     z-index: 10000;
     opacity: 0;
     transition: opacity 0.3s ease;
@@ -145,12 +134,13 @@ $userRole = $isAdmin ? 'مدير النظام' : 'معلم';
     right: -300px;
     width: 280px;
     height: 100vh;
-    background: white;
+    background: #0a0a0a;
     z-index: 10001;
-    transition: right 0.3s ease;
+    transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     overflow-y: auto;
-    box-shadow: -5px 0 25px rgba(0,0,0,0.15);
+    box-shadow: -10px 0 30px rgba(0,0,0,0.8);
     direction: rtl;
+    border-left: 1px solid #222;
 }
 
 @media (max-width: 1024px) {
@@ -164,171 +154,58 @@ $userRole = $isAdmin ? 'مدير النظام' : 'معلم';
 }
 
 .mobile-sidebar-new .sidebar-header-new {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    padding: 25px 20px;
+    background: #000;
+    color: #ffcc00;
+    padding: 30px 20px;
     text-align: center;
+    border-bottom: 2px solid #ffcc00;
+    position: relative;
 }
 
 .mobile-sidebar-new .sidebar-header-new .close-btn-new {
     position: absolute;
     top: 15px;
     left: 15px;
-    background: rgba(255,255,255,0.2);
-    border: none;
-    color: white;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
+    background: rgba(255, 204, 0, 0.1);
+    border: 1px solid rgba(255, 204, 0, 0.3);
+    color: #ffcc00;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
     font-size: 20px;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.3s ease;
-}
-
-.mobile-sidebar-new .sidebar-header-new .close-btn-new:hover {
-    background: rgba(255,255,255,0.3);
-    transform: rotate(90deg);
-}
-
-.mobile-sidebar-new .sidebar-header-new .user-avatar-new {
-    width: 70px;
-    height: 70px;
-    background: rgba(255,255,255,0.2);
-    border-radius: 50%;
-    margin: 10px auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 32px;
-}
-
-.mobile-sidebar-new .sidebar-header-new .user-name-new {
-    font-size: 18px;
-    font-weight: bold;
-    margin-top: 10px;
-}
-
-.mobile-sidebar-new .sidebar-header-new .user-role-new {
-    font-size: 13px;
-    opacity: 0.9;
-    background: rgba(255,255,255,0.2);
-    padding: 4px 12px;
-    border-radius: 20px;
-    display: inline-block;
-    margin-top: 8px;
-}
-
-.mobile-sidebar-new .sidebar-nav-new {
-    padding: 15px 0;
 }
 
 .mobile-sidebar-new .nav-item-new {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+    color: #eee;
     padding: 14px 20px;
-    color: #333;
-    text-decoration: none;
-    transition: all 0.3s ease;
     border-right: 4px solid transparent;
-    font-size: 15px;
 }
 
-.mobile-sidebar-new .nav-item-new:hover {
-    background: #f0f4ff;
-    color: #667eea;
-}
-
-.mobile-sidebar-new .nav-item-new.active-new {
-    background: linear-gradient(90deg, #f0f4ff 0%, #fff 100%);
-    color: #667eea;
-    border-right-color: #667eea;
-    font-weight: bold;
-}
-
-.mobile-sidebar-new .nav-item-new .nav-icon-new {
-    font-size: 20px;
-    width: 28px;
-    text-align: center;
-}
-
-.mobile-sidebar-new .nav-divider-new {
-    height: 1px;
-    background: #eee;
-    margin: 10px 20px;
-}
-
-.mobile-sidebar-new .nav-item-new.logout-new {
-    color: #e74c3c;
-    margin-top: 10px;
-}
-
-.mobile-sidebar-new .nav-item-new.logout-new:hover {
-    background: #fff5f5;
+.mobile-sidebar-new .nav-item-new:hover, .mobile-sidebar-new .nav-item-new.active-new {
+    background: rgba(255, 204, 0, 0.05);
+    color: #ffcc00;
+    border-right-color: #ffcc00;
 }
 
 /* ========================================
    القائمة السفلية
    ======================================== */
 .mobile-bottom-nav-new {
-    display: none;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 65px;
-    background: white;
-    z-index: 9998;
-    box-shadow: 0 -3px 20px rgba(0,0,0,0.1);
-    direction: rtl;
-}
-
-@media (max-width: 1024px) {
-    .mobile-bottom-nav-new {
-        display: flex !important;
-    }
-}
-
-.mobile-bottom-nav-new .bottom-nav-container-new {
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    height: 100%;
-    width: 100%;
-    max-width: 500px;
-    margin: 0 auto;
+    background: #000;
+    border-top: 1px solid #222;
 }
 
 .mobile-bottom-nav-new .bottom-nav-item-new {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    color: #666;
-    font-size: 11px;
-    padding: 8px 12px;
-    border-radius: 12px;
-    transition: all 0.3s ease;
-    min-width: 60px;
-}
-
-.mobile-bottom-nav-new .bottom-nav-item-new .nav-icon-new {
-    font-size: 22px;
-    margin-bottom: 3px;
-}
-
-.mobile-bottom-nav-new .bottom-nav-item-new:hover {
-    color: #667eea;
-    background: #f0f4ff;
+    color: #888;
 }
 
 .mobile-bottom-nav-new .bottom-nav-item-new.active-new {
-    color: #667eea;
-    background: linear-gradient(180deg, #f0f4ff 0%, #fff 100%);
+    color: #ffcc00;
+    background: rgba(255, 204, 0, 0.05);
 }
 
 .mobile-bottom-nav-new .bottom-nav-item-new.active-new .nav-icon-new {
