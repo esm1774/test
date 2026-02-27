@@ -221,271 +221,24 @@ $questionTypes = [
     <title>النتائج والتقارير - نظام الاختبارات</title>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --primary-yellow: #ffcc00;
-            --secondary-yellow: #ffb300;
-            --dark-bg: #0f0f0f;
-            --card-bg: #1a1a1a;
-            --text-white: #ffffff;
-            --text-muted: #aaaaaa;
-            --border-color: rgba(255, 204, 0, 0.1);
-        }
-
-        * {
-            box-sizing: border-box;
-            font-family: 'Tajawal', sans-serif;
-        }
-        
-        body {
-            margin: 0;
-            padding: 0;
-            background: var(--dark-bg);
-            color: var(--text-white);
-            min-height: 100vh;
-        }
-        
-        .header {
-            background: #000;
-            color: white;
-            padding: 20px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 2px solid var(--primary-yellow);
-        }
-        
-        .header h1 {
-            margin: 0;
-            font-size: 1.5rem;
-            color: var(--primary-yellow);
-        }
-        
-        .header-links a {
-            color: white;
-            text-decoration: none;
-            margin-right: 15px;
-            padding: 10px 18px;
-            border-radius: 10px;
-            transition: 0.3s;
-            background: rgba(255, 255, 255, 0.05);
-            font-size: 0.9rem;
-        }
-        
-        .header-links a:hover {
-            background: var(--primary-yellow);
-            color: #000;
-        }
-        
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 30px;
-        }
-        
-        /* Stats Cards */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-            margin-bottom: 40px;
-        }
-        
-        .stat-card {
-            background: var(--card-bg);
-            border-radius: 20px;
-            padding: 30px;
-            text-align: center;
-            border: 1px solid var(--border-color);
-            transition: 0.3s;
-        }
-        
-        .stat-card:hover { transform: translateY(-5px); }
-        
-        .stat-card .icon {
-            font-size: 2rem;
-            margin-bottom: 15px;
-            color: var(--primary-yellow);
-        }
-        
-        .stat-card .value {
-            font-size: 2.2rem;
-            font-weight: 800;
-            color: white;
-        }
-        
-        .stat-card .label {
-            color: var(--text-muted);
-            margin-top: 8px;
-        }
-        
-        .stat-card.warning {
-            border-bottom: 4px solid #e74c3c;
-        }
-        
-        /* Filters */
-        .filters {
-            background: var(--card-bg);
-            border-radius: 20px;
-            padding: 25px;
-            margin-bottom: 30px;
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-            align-items: center;
-            border: 1px solid var(--border-color);
-        }
-        
-        .filters select {
-            padding: 12px 20px;
-            background: #111;
-            border: 1px solid #333;
-            border-radius: 12px;
-            color: white;
-            font-size: 1rem;
-            min-width: 200px;
-        }
-        
-        .btn {
-            padding: 12px 24px;
-            border: none;
-            border-radius: 12px;
-            cursor: pointer;
-            font-size: 0.95rem;
-            font-weight: 700;
-            transition: all 0.3s;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .btn-primary {
-            background: var(--primary-yellow);
-            color: #000;
-        }
-        
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.1);
-            color: white;
-        }
-        
-        .btn-danger {
-            background: #ff4444;
-            color: white;
-        }
-        
-        .btn-sm { padding: 8px 16px; font-size: 0.85rem; }
-        
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(255, 204, 0, 0.2);
-        }
-        
-        /* Table */
-        .table-container {
-            background: var(--card-bg);
-            border-radius: 20px;
-            padding: 25px;
-            border: 1px solid var(--border-color);
-            overflow-x: auto;
-        }
-        
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        
-        th, td {
-            padding: 18px 20px;
-            text-align: right;
-            border-bottom: 1px solid #222;
-        }
-        
-        th {
-            background: rgba(255, 255, 255, 0.02);
-            color: var(--primary-yellow);
-            font-weight: 700;
-            text-transform: uppercase;
-            font-size: 0.85rem;
-        }
-        
-        tr:hover { background: rgba(255, 204, 0, 0.02); }
-        
-        /* Badges */
-        .badge {
-            display: inline-block;
-            padding: 6px 14px;
-            border-radius: 10px;
-            font-size: 0.8rem;
-            font-weight: 800;
-        }
-        
-        .badge-success { background: rgba(0, 200, 81, 0.2); color: #00c851; }
-        .badge-warning { background: rgba(255, 204, 0, 0.2); color: var(--primary-yellow); }
-        .badge-danger { background: rgba(255, 68, 68, 0.2); color: #ff4444; }
-        
-        /* Modal */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background: rgba(0,0,0,0.85);
-            backdrop-filter: blur(8px);
-            z-index: 2000;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-        
-        .modal.active { display: flex; }
-        
-        .modal-content {
-            background: var(--card-bg);
-            border-radius: 24px;
-            width: 100%;
-            max-width: 1000px;
-            max-height: 90vh;
-            overflow-y: auto;
-            padding: 40px;
-            border: 1px solid var(--border-color);
-        }
-        
-        .modal-header h2 { color: var(--primary-yellow); font-weight: 800; }
-        
-        .answer-card {
-            background: #111;
-            border-radius: 15px;
-            padding: 25px;
-            margin-bottom: 20px;
-            border: 1px solid #333;
-        }
-        
-        .grading-form {
-            background: rgba(255, 204, 0, 0.05);
-            padding: 20px;
-            border-radius: 12px;
-            border: 1px solid var(--primary-yellow);
-        }
-    </style>
+    <?php include 'includes/common_css.php'; ?>
 </head>
 <body>
         <?php 
 $currentPage = 'results'; // غيّر الاسم حسب الصفحة
 include 'includes/responsive_header.php';
 ?>
-    <div class="header">
+    <header class="header desktop-header">
         <h1><i class="fas fa-chart-line"></i> النتائج والتقارير</h1>
         <div class="header-links">
             <a href="index.php"><i class="fas fa-home"></i> الرئيسية</a>
-            <a href="admin.php"><i class="fas fa-user-shield"></i> لوحة التحكم</a>
+            <a href="index.php?tab=dashboard" style="background: rgba(255, 204, 0, 0.2); color: var(--primary-yellow);"><i class="fas fa-user-shield"></i> لوحة التحكم</a>
             <?php if ($is_admin): ?>
             <a href="teachers.php"><i class="fas fa-users-cog"></i> المعلمين</a>
             <?php endif; ?>
             <a href="logout.php" style="background: rgba(255, 68, 68, 0.2); color: #ff4444;"><i class="fas fa-sign-out-alt"></i> خروج</a>
         </div>
-    </div>
+    </header>
     
     <div class="container">
         <!-- رسائل النجاح والخطأ -->
@@ -700,44 +453,42 @@ include 'includes/responsive_header.php';
                 <h2>✏️ تعديل النتيجة</h2>
                 <button class="close-btn" onclick="closeEditModal()">&times;</button>
             </div>
-            <form method="POST" action="">
-                <input type="hidden" name="action" value="update_result">
-                <input type="hidden" name="session_id" id="edit_session_id">
-                
-                <div style="margin-bottom: 20px;">
-                    <label style="display: block; margin-bottom: 8px; font-weight: bold;">اسم الطالب:</label>
-                    <input type="text" name="student_name" id="edit_student_name" required
-                           style="width: 100%; padding: 12px; border: 2px solid #e9ecef; border-radius: 8px; font-size: 1rem;">
-                </div>
-                
-                <div style="margin-bottom: 20px;">
-                    <label style="display: block; margin-bottom: 8px; font-weight: bold;">الفصل:</label>
-                    <select name="class_id" id="edit_class_id" required
-                            style="width: 100%; padding: 12px; border: 2px solid #e9ecef; border-radius: 8px; font-size: 1rem;">
-                        <?php foreach ($classes as $class): ?>
-                        <option value="<?= $class['id'] ?>"><?= htmlspecialchars($class['name']) ?></option>
-                        <?php endforeach; ?>
-                    </select>
-                </div>
-                
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
-                    <div>
-                        <label style="display: block; margin-bottom: 8px; font-weight: bold;">الدرجة المحققة:</label>
-                        <input type="number" name="total_points" id="edit_total_points" required step="0.5" min="0"
-                               style="width: 100%; padding: 12px; border: 2px solid #e9ecef; border-radius: 8px; font-size: 1rem;">
+            <div class="modal-body">
+                <form method="POST" action="">
+                    <input type="hidden" name="action" value="update_result">
+                    <input type="hidden" name="session_id" id="edit_session_id">
+                    
+                    <div class="form-group">
+                        <label>اسم الطالب:</label>
+                        <input type="text" name="student_name" id="edit_student_name" required>
                     </div>
-                    <div>
-                        <label style="display: block; margin-bottom: 8px; font-weight: bold;">الدرجة الكلية:</label>
-                        <input type="number" name="max_points" id="edit_max_points" required step="0.5" min="1"
-                               style="width: 100%; padding: 12px; border: 2px solid #e9ecef; border-radius: 8px; font-size: 1rem;">
+                    
+                    <div class="form-group">
+                        <label>الفصل:</label>
+                        <select name="class_id" id="edit_class_id" required>
+                            <?php foreach ($classes as $class): ?>
+                            <option value="<?= $class['id'] ?>"><?= htmlspecialchars($class['name']) ?></option>
+                            <?php endforeach; ?>
+                        </select>
                     </div>
-                </div>
-                
-                <div style="display: flex; gap: 10px; justify-content: flex-end;">
-                    <button type="button" onclick="closeEditModal()" class="btn" style="background: #6c757d; color: white;">إلغاء</button>
-                    <button type="submit" class="btn btn-success">💾 حفظ التعديلات</button>
-                </div>
-            </form>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>الدرجة المحققة:</label>
+                            <input type="number" name="total_points" id="edit_total_points" required step="0.5" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label>الدرجة الكلية:</label>
+                            <input type="number" name="max_points" id="edit_max_points" required step="0.5" min="1">
+                        </div>
+                    </div>
+                    
+                    <div class="modal-footer">
+                        <button type="button" onclick="closeEditModal()" class="btn btn-danger">إلغاء</button>
+                        <button type="submit" class="btn btn-success">💾 حفظ التعديلات</button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
     

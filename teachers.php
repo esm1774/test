@@ -149,263 +149,9 @@ try {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>إدارة المعلمين - نظام الاختبارات الذكي</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #f0f2f5;
-            min-height: 100vh;
-        }
-        
-        .navbar {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 15px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .navbar-brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 20px;
-            font-weight: bold;
-        }
-        
-        .navbar-links a {
-            color: white;
-            text-decoration: none;
-            padding: 8px 16px;
-            border-radius: 8px;
-            margin: 0 5px;
-        }
-        
-        .navbar-links a:hover {
-            background: rgba(255,255,255,0.2);
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 30px;
-        }
-        
-        .page-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 30px;
-        }
-        
-        .page-title {
-            font-size: 28px;
-            color: #333;
-        }
-        
-        .btn-add {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 10px;
-            cursor: pointer;
-            font-size: 16px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .btn-add:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
-        }
-        
-        .message {
-            padding: 15px 20px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-        }
-        
-        .message.success {
-            background: #d1fae5;
-            color: #059669;
-        }
-        
-        .message.error {
-            background: #fee2e2;
-            color: #dc2626;
-        }
-        
-        .teachers-table {
-            background: white;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-        }
-        
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        
-        th, td {
-            padding: 15px 20px;
-            text-align: right;
-            border-bottom: 1px solid #eee;
-        }
-        
-        th {
-            background: #f8f9fa;
-            font-weight: 600;
-            color: #333;
-        }
-        
-        tr:hover {
-            background: #f8f9fa;
-        }
-        
-        .badge {
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-        }
-        
-        .badge.admin {
-            background: #dbeafe;
-            color: #1d4ed8;
-        }
-        
-        .badge.teacher {
-            background: #e0e7ff;
-            color: #4338ca;
-        }
-        
-        .btn-action {
-            padding: 8px 15px;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 14px;
-            margin: 0 3px;
-        }
-        
-        .btn-edit {
-            background: #fef3c7;
-            color: #d97706;
-        }
-        
-        .btn-delete {
-            background: #fee2e2;
-            color: #dc2626;
-        }
-        
-        /* Modal */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.5);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-        }
-        
-        .modal.active {
-            display: flex;
-        }
-        
-        .modal-content {
-            background: white;
-            border-radius: 15px;
-            padding: 30px;
-            width: 100%;
-            max-width: 500px;
-            max-height: 90vh;
-            overflow-y: auto;
-        }
-        
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 25px;
-        }
-        
-        .modal-title {
-            font-size: 22px;
-            color: #333;
-        }
-        
-        .btn-close {
-            background: none;
-            border: none;
-            font-size: 24px;
-            cursor: pointer;
-            color: #999;
-        }
-        
-        .form-group {
-            margin-bottom: 20px;
-        }
-        
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-            color: #333;
-        }
-        
-        .form-group input[type="text"],
-        .form-group input[type="email"],
-        .form-group input[type="password"] {
-            width: 100%;
-            padding: 12px 15px;
-            border: 2px solid #e0e0e0;
-            border-radius: 8px;
-            font-size: 16px;
-        }
-        
-        .form-group input:focus {
-            outline: none;
-            border-color: #667eea;
-        }
-        
-        .checkbox-group {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .checkbox-group input {
-            width: 20px;
-            height: 20px;
-        }
-        
-        .btn-submit {
-            width: 100%;
-            padding: 15px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            border-radius: 10px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-        
-        .btn-submit:hover {
-            transform: translateY(-2px);
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <?php include 'includes/common_css.php'; ?>
 </head>
 <body>
     <?php
@@ -413,24 +159,20 @@ try {
     $currentPage = 'teachers';
     include 'includes/responsive_header.php';
     ?>
-    <nav class="navbar">
-        <div class="navbar-brand">
-            <span>🎓</span>
-            <span>نظام الاختبارات الذكي</span>
+    <header class="header desktop-header">
+        <h1><i class="fas fa-users-cog"></i> إدارة المعلمين</h1>
+        <div class="header-links">
+            <a href="index.php"><i class="fas fa-home"></i> الرئيسية</a>
+            <a href="index.php?tab=dashboard"><i class="fas fa-user-shield"></i> لوحة التحكم</a>
+            <a href="results.php"><i class="fas fa-chart-bar"></i> النتائج</a>
+            <a href="logout.php" style="background: rgba(255, 68, 68, 0.2); color: #ff4444;"><i class="fas fa-sign-out-alt"></i> خروج</a>
         </div>
-        <div class="navbar-links">
-            <a href="index.php">🏠 الرئيسية</a>
-            <a href="admin.php">⚙️ لوحة التحكم</a>
-            <a href="results.php">📊 النتائج</a>
-            <a href="teachers.php">👥 المعلمين</a>
-            <a href="logout.php">🚪 خروج</a>
-        </div>
-    </nav>
+    </header>
     
     <div class="container">
         <div class="page-header">
             <h1 class="page-title">👥 إدارة المعلمين</h1>
-            <button class="btn-add" onclick="openAddModal()">
+            <button class="btn btn-primary" onclick="openAddModal()">
                 <span>➕</span>
                 <span>إضافة معلم جديد</span>
             </button>
@@ -444,7 +186,7 @@ try {
             <div class="message error">❌ <?php echo htmlspecialchars($error); ?></div>
         <?php endif; ?>
         
-        <div class="teachers-table">
+        <div class="teachers-table-container">
             <table>
                 <thead>
                     <tr>
@@ -493,36 +235,41 @@ try {
     <div class="modal" id="addModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2 class="modal-title">➕ إضافة معلم جديد</h2>
-                <button class="btn-close" onclick="closeModal('addModal')">&times;</button>
+                <h2>➕ إضافة معلم جديد</h2>
+                <button class="close-btn" onclick="closeModal('addModal')">&times;</button>
             </div>
-            <form method="POST">
-                <input type="hidden" name="action" value="add_teacher">
-                
-                <div class="form-group">
-                    <label>👤 اسم المعلم</label>
-                    <input type="text" name="name" required placeholder="أدخل اسم المعلم">
-                </div>
-                
-                <div class="form-group">
-                    <label>📧 البريد الإلكتروني</label>
-                    <input type="email" name="email" required placeholder="أدخل البريد الإلكتروني">
-                </div>
-                
-                <div class="form-group">
-                    <label>🔒 كلمة المرور</label>
-                    <input type="password" name="password" required placeholder="أدخل كلمة المرور">
-                </div>
-                
-                <div class="form-group">
-                    <div class="checkbox-group">
-                        <input type="checkbox" name="is_admin" id="is_admin_add">
-                        <label for="is_admin_add">👑 صلاحيات مدير (يرى جميع المواد والمعلمين)</label>
+            <div class="modal-body">
+                <form method="POST">
+                    <input type="hidden" name="action" value="add_teacher">
+                    
+                    <div class="form-group">
+                        <label>👤 اسم المعلم</label>
+                        <input type="text" name="name" required placeholder="أدخل اسم المعلم">
                     </div>
-                </div>
-                
-                <button type="submit" class="btn-submit">➕ إضافة المعلم</button>
-            </form>
+                    
+                    <div class="form-group">
+                        <label>📧 البريد الإلكتروني</label>
+                        <input type="email" name="email" required placeholder="example@domain.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>🔒 كلمة المرور</label>
+                        <input type="password" name="password" required placeholder="أدخل كلمة المرور">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                            <input type="checkbox" name="is_admin" value="1" style="width: 20px; height: 20px;">
+                            <span>👑 صلاحية مدير (أدمن)</span>
+                        </label>
+                    </div>
+                    
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-danger" onclick="closeModal('addModal')">إلغاء</button>
+                        <button type="submit" class="btn btn-success">💾 حفظ</button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
     

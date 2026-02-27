@@ -1,0 +1,30 @@
+:root {
+    /* الألوان الأساسية - الهوية */
+    --primary-yellow: #ffcc00;
+    --secondary-yellow: #ffb300;
+    --dark-bg: #0f0f0f;
+    --card-bg: #1a1a1a;
+    --header-bg: #050505;
+    --border-color: #2a2a2a;
+    
+    /* ألوان النصوص */
+    --text-white: #ffffff;
+    --text-muted: #aaaaaa;
+    --text-dark: #000000;
+    
+    /* ألوان الحالة */
+    --success: #28a745;
+    --danger: #dc3545;
+    --warning: #ffc107;
+    --info: #17a2b8;
+    
+    /* الخطوط والظلال */
+    --font-main: 'Tajawal', sans-serif;
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.2);
+    --shadow-md: 0 4px 20px rgba(0,0,0,0.4);
+    --shadow-lg: 0 8px 30px rgba(0,0,0,0.6);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+}

@@ -120,201 +120,15 @@ $settings = array_merge($defaults, $settings);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>إعدادات المدرسة - نظام الاختبارات</title>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <?php include 'includes/common_css.php'; ?>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Tajawal', sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
-        }
-        
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-        
-        .header {
-            background: white;
-            border-radius: 15px;
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .header h1 {
-            color: #333;
-            font-size: 1.5rem;
-        }
-        
-        .header-links a {
-            color: #667eea;
-            text-decoration: none;
-            margin-right: 15px;
-            font-weight: 500;
-        }
-        
-        .header-links a:hover {
-            text-decoration: underline;
-        }
-        
-        .card {
-            background: white;
-            border-radius: 15px;
-            padding: 30px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-            margin-bottom: 20px;
-        }
-        
-        .card-title {
-            font-size: 1.3rem;
-            color: #333;
-            margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid #667eea;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-        }
-        
-        .form-group {
-            margin-bottom: 15px;
-        }
-        
-        .form-group.full-width {
-            grid-column: 1 / -1;
-        }
-        
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            color: #333;
-            font-weight: 500;
-        }
-        
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
-            width: 100%;
-            padding: 12px 15px;
-            border: 2px solid #e0e0e0;
-            border-radius: 10px;
-            font-size: 1rem;
-            font-family: inherit;
-            transition: all 0.3s;
-        }
-        
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-        }
-        
-        .logo-preview {
-            width: 150px;
-            height: 150px;
-            border: 2px dashed #ccc;
-            border-radius: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 10px;
-            overflow: hidden;
-            background: #f5f5f5;
-        }
-        
-        .logo-preview img {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-        }
-        
-        .logo-preview .placeholder {
-            color: #999;
-            text-align: center;
-        }
-        
-        .btn {
-            padding: 12px 30px;
-            border: none;
-            border-radius: 10px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            font-family: inherit;
-        }
-        
-        .btn-primary {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-        }
-        
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
-        }
-        
-        .btn-secondary {
-            background: #f0f0f0;
-            color: #333;
-        }
-        
-        .message {
-            padding: 15px 20px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            font-weight: 500;
-        }
-        
-        .message.success {
-            background: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
-        }
-        
-        .message.error {
-            background: #f8d7da;
-            color: #721c24;
-            border: 1px solid #f5c6cb;
-        }
-        
-        .actions {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            margin-top: 30px;
-        }
-        
-        .preview-section {
-            background: #f8f9fa;
-            border-radius: 15px;
-            padding: 30px;
-            margin-top: 30px;
-        }
-        
         .preview-header {
             text-align: center;
             padding: 20px;
             border: 2px solid #ddd;
             border-radius: 10px;
             background: white;
+            color: #000;
         }
         
         .preview-header img {
@@ -333,15 +147,6 @@ $settings = array_merge($defaults, $settings);
             font-size: 0.9rem;
             margin: 3px 0;
         }
-        
-        .readonly-notice {
-            background: #fff3cd;
-            color: #856404;
-            padding: 15px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            text-align: center;
-        }
     </style>
 </head>
 <body>
@@ -351,14 +156,14 @@ $settings = array_merge($defaults, $settings);
     include 'includes/responsive_header.php';
     ?>
     <div class="container">
-        <div class="header">
-            <h1>⚙️ إعدادات المدرسة</h1>
-            <div class="header-links">
-                <a href="admin.php">🎛️ لوحة التحكم</a>
-                <a href="results.php">📊 النتائج</a>
-                <a href="index.php">🏠 الرئيسية</a>
-            </div>
+    <header class="header desktop-header">
+        <h1><i class="fas fa-school"></i> إعدادات المدرسة</h1>
+        <div class="header-links">
+            <a href="index.php"><i class="fas fa-home"></i> الرئيسية</a>
+            <a href="index.php?tab=dashboard"><i class="fas fa-user-shield"></i> لوحة التحكم</a>
+            <a href="results.php"><i class="fas fa-chart-bar"></i> النتائج</a>
         </div>
+    </header>
         
         <?php if ($message): ?>
             <div class="message <?php echo $messageType; ?>">

@@ -59,32 +59,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="stylesheet" href="css/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <?php include 'includes/common_css.php'; ?>
     <style>
-        :root {
-            --primary-yellow: #ffcc00;
-            --secondary-yellow: #ffb300;
-            --dark-bg: #0f0f0f;
-            --card-bg: #1a1a1a;
-            --text-white: #ffffff;
-            --text-muted: #aaaaaa;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
         body {
-            font-family: 'Tajawal', sans-serif;
-            background: var(--dark-bg);
-            background-image: radial-gradient(circle at 20% 20%, rgba(255, 204, 0, 0.05) 0%, transparent 40%),
-                              radial-gradient(circle at 80% 80%, rgba(255, 204, 0, 0.05) 0%, transparent 40%);
-            min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 20px;
+            background-image: radial-gradient(circle at 20% 20%, rgba(255, 204, 0, 0.05) 0%, transparent 40%),
+                              radial-gradient(circle at 80% 80%, rgba(255, 204, 0, 0.05) 0%, transparent 40%);
         }
         
         .login-container {
@@ -99,10 +82,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         
         .login-header {
             background: linear-gradient(135deg, #1a1a1a 0%, #000 100%);
-            color: white;
             padding: 50px 30px;
             text-align: center;
             border-bottom: 3px solid var(--primary-yellow);
+        }
+        
+        .login-form {
+            padding: 45px 35px;
         }
         
         .login-header .icon {
@@ -121,10 +107,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         .login-header p {
             color: var(--text-muted);
             font-size: 15px;
-        }
-        
-        .login-form {
-            padding: 45px 35px;
         }
         
         .form-group {

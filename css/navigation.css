@@ -1,0 +1,340 @@
+/* ========================================
+   الهيدر الرئيسي (Desktop Header)
+   ======================================== */
+.desktop-header {
+    background: var(--header-bg);
+    color: var(--primary-yellow);
+    padding: 0 30px;
+    height: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow-lg);
+    border-bottom: 2px solid var(--primary-yellow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.desktop-header h1 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+}
+
+.header-links {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.header-links a {
+    color: var(--text-white);
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.header-links a:hover,
+.header-links a.active {
+    background: rgba(255, 204, 0, 0.15);
+    color: var(--primary-yellow);
+    transform: translateY(-2px);
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.user-info span {
+    background: rgba(255, 204, 0, 0.1);
+    color: var(--primary-yellow);
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    border: 1px solid rgba(255, 204, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logout-btn {
+    background: #ff4444;
+    color: white !important;
+    padding: 8px 18px;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.logout-btn:hover {
+    background: #cc0000;
+    transform: scale(1.05);
+}
+
+/* ========================================
+   الهيدر للموبايل (Mobile Header New)
+   ======================================== */
+.mobile-header-new {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: #000;
+    color: var(--primary-yellow);
+    z-index: 9999;
+    padding: 0 15px;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--primary-yellow);
+}
+
+@media (max-width: 1024px) {
+    .mobile-header-new {
+        display: flex !important;
+    }
+
+    .desktop-header {
+        display: none !important;
+    }
+}
+
+/* ========================================
+   القائمة الجانبية (Sidebar Mobile)
+   ======================================== */
+.mobile-sidebar-new {
+    position: fixed;
+    top: 0;
+    right: -300px;
+    width: 280px;
+    height: 100vh;
+    background: #0a0a0a;
+    z-index: 10001;
+    transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.8);
+    overflow-y: auto;
+}
+
+.mobile-sidebar-new.active-new {
+    right: 0;
+}
+
+.sidebar-header-new {
+    background: linear-gradient(180deg, #111 0%, #000 100%);
+    padding: 50px 20px 30px;
+    text-align: center;
+    border-bottom: 2px solid var(--primary-yellow);
+}
+
+.sidebar-nav-new {
+    padding: 15px 10px;
+}
+
+.nav-item-new {
+    color: #ccc;
+    padding: 15px 20px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 5px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: var(--transition);
+}
+
+.nav-item-new.active-new {
+    background: rgba(255, 204, 0, 0.15);
+    color: var(--primary-yellow);
+}
+
+/* ========================================
+   القائمة السفلية (Bottom Navigation Mobile)
+   ======================================== */
+.mobile-bottom-nav-new {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 65px;
+    background: #000;
+    border-top: 2px solid var(--primary-yellow);
+    z-index: 9998;
+    box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 1024px) {
+    .mobile-bottom-nav-new {
+        display: block !important;
+    }
+}
+
+.bottom-nav-container-new {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    height: 100%;
+}
+
+.bottom-nav-item-new {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: #888;
+    text-decoration: none;
+    font-size: 11px;
+}
+
+.bottom-nav-item-new.active-new {
+    color: var(--primary-yellow);
+}
+
+/* ========================================
+   التبويبات (Dashboard Tabs)
+   ======================================== */
+.tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.tab {
+    padding: 12px 24px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: var(--transition);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+}
+
+.tab:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+}
+
+.tab.active {
+    background: var(--primary-yellow);
+    color: var(--text-dark);
+    border-color: var(--primary-yellow);
+}
+
+/* ========================================
+   منقي التبويبات للموبايل (Mobile Tab Selector)
+   ======================================== */
+.mobile-tab-selector {
+    display: none;
+    margin-bottom: 25px;
+    position: relative;
+    z-index: 100;
+}
+
+@media (max-width: 1024px) {
+    .mobile-tab-selector {
+        display: block;
+    }
+
+    .desktop-tabs {
+        display: none !important;
+    }
+}
+
+.tab-selector-btn {
+    width: 100%;
+    padding: 16px 20px;
+    background: #111;
+    border: 2px solid var(--primary-yellow);
+    border-radius: 15px;
+    color: var(--primary-yellow);
+    font-weight: 800;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-size: 1.05rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.tab-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    background: #151515;
+    border-radius: 15px;
+    border: 1px solid #333;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+}
+
+.tab-dropdown.active {
+    display: block;
+    animation: slideDown 0.3s ease-out;
+}
+
+.tab-dropdown-item {
+    padding: 15px 20px;
+    color: #ddd;
+    border-bottom: 1px solid #222;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+.tab-dropdown-item:last-child {
+    border-bottom: none;
+}
+
+.tab-dropdown-item i {
+    width: 20px;
+    text-align: center;
+    color: var(--primary-yellow);
+}
+
+.tab-dropdown-item.active {
+    background: rgba(255, 204, 0, 0.15);
+    color: var(--primary-yellow);
+    border-right: 4px solid var(--primary-yellow);
+    font-weight: bold;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
