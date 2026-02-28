@@ -2,34 +2,34 @@
    الأزرار (Buttons)
    ======================================== */
 .btn {
-    padding: 10px 22px;
-    border-radius: var(--radius-sm);
+    padding: 10px 20px;
+    border-radius: 6px;
     border: none;
     cursor: pointer;
-    font-weight: 700;
+    font-weight: 600;
     transition: var(--transition);
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    font-size: 0.95rem;
+    gap: 8px;
+    font-size: 0.9rem;
     text-decoration: none;
     justify-content: center;
     outline: none;
 }
 
 .btn:active {
-    transform: scale(0.97);
+    transform: scale(0.98);
 }
 
 .btn-primary {
-    background: var(--primary-yellow);
-    color: var(--text-dark);
+    background: var(--secondary);
+    color: #1A202C;
 }
 
 .btn-primary:hover {
-    background: var(--secondary-yellow);
-    box-shadow: 0 5px 20px rgba(255, 204, 0, 0.4);
-    transform: translateY(-2px);
+    background: var(--secondary-hover);
+    box-shadow: 0 4px 12px rgba(97, 208, 155, 0.35);
+    transform: translateY(-1px);
 }
 
 .btn-success {
@@ -38,13 +38,13 @@
 }
 
 .btn-success:hover {
-    filter: brightness(1.1);
-    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+    filter: brightness(1.08);
+    box-shadow: 0 4px 12px rgba(72, 187, 120, 0.3);
 }
 
 .btn-warning {
     background: var(--warning);
-    color: #000;
+    color: #1A202C;
 }
 
 .btn-danger {
@@ -53,43 +53,113 @@
 }
 
 .btn-danger:hover {
-    filter: brightness(1.1);
-    box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+    filter: brightness(1.08);
+    box-shadow: 0 4px 12px rgba(245, 101, 101, 0.3);
+}
+
+.btn-info {
+    background: var(--accent);
+    color: #fff;
+}
+
+.btn-info:hover {
+    filter: brightness(1.08);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1.5px solid var(--border-color);
+    color: var(--text-dark);
+}
+
+.btn-outline:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--hover-bg);
+}
+
+.btn-action {
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background: #ffffff;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-dark);
+}
+
+.btn-action:hover {
+    background: var(--hover-bg);
+    transform: translateY(-1px);
+}
+
+.btn-edit {
+    color: var(--accent);
+    /* blue/accent color */
+    border-color: rgba(59, 130, 246, 0.3);
+}
+
+.btn-edit:hover {
+    background: rgba(59, 130, 246, 0.05);
+    border-color: var(--accent);
+}
+
+.btn-delete {
+    color: var(--danger);
+    /* red color */
+    border-color: rgba(245, 101, 101, 0.3);
+}
+
+.btn-delete:hover {
+    background: rgba(245, 101, 101, 0.05);
+    border-color: var(--danger);
 }
 
 .btn-sm {
-    padding: 6px 14px;
-    font-size: 0.85rem;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+}
+
+.btn-block {
+    width: 100%;
 }
 
 /* ========================================
    النماذج والمدخلات (Forms & Inputs)
    ======================================== */
 .form-group {
-    margin-bottom: 25px;
+    margin-bottom: 20px;
 }
 
 .form-group label {
     display: block;
-    margin-bottom: 10px;
-    font-weight: 700;
-    color: var(--primary-yellow);
-    font-size: 0.95rem;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: var(--text-dark);
+    font-size: 0.9rem;
 }
 
 input[type="text"],
 input[type="number"],
 input[type="password"],
 input[type="email"],
+input[type="date"],
+input[type="time"],
 select,
 textarea {
     width: 100%;
-    padding: 14px 18px;
-    background: #111;
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-sm);
-    color: var(--text-white);
-    font-size: 1rem;
+    padding: 10px 14px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--text-dark);
+    font-size: 0.95rem;
     transition: var(--transition);
     outline: none;
 }
@@ -97,9 +167,8 @@ textarea {
 input:focus,
 select:focus,
 textarea:focus {
-    border-color: var(--primary-yellow);
-    background: #151515;
-    box-shadow: 0 0 0 4px rgba(255, 204, 0, 0.1);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
 }
 
 textarea {
@@ -113,14 +182,14 @@ textarea {
 
 .input-icon-wrapper i {
     position: absolute;
-    right: 15px;
+    right: 12px;
     top: 50%;
     transform: translateY(-50%);
     color: var(--text-muted);
 }
 
 .input-icon-wrapper input {
-    padding-right: 45px;
+    padding-right: 40px;
 }
 
 /* ========================================
@@ -129,22 +198,20 @@ textarea {
 .card {
     background: var(--card-bg);
     border-radius: var(--radius-md);
-    padding: 25px;
+    padding: 24px;
     border: 1px solid var(--border-color);
     box-shadow: var(--shadow-sm);
     transition: var(--transition);
 }
 
 .card:hover {
-    border-color: rgba(255, 204, 0, 0.3);
-    transform: translateY(-5px);
     box-shadow: var(--shadow-md);
 }
 
 .cards-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 25px;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
 }
 
 /* ========================================
@@ -164,18 +231,18 @@ table {
 
 th,
 td {
-    padding: 18px;
+    padding: 14px 16px;
     text-align: right;
     border-bottom: 1px solid var(--border-color);
 }
 
 th {
-    background: var(--header-bg);
-    color: var(--primary-yellow);
-    font-weight: 800;
+    background: var(--primary);
+    color: var(--text-on-primary);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.3px;
     text-transform: uppercase;
-    font-size: 0.9rem;
-    letter-spacing: 0.5px;
 }
 
 tr:last-child td {
@@ -183,7 +250,7 @@ tr:last-child td {
 }
 
 tr:hover {
-    background: rgba(255, 255, 255, 0.02);
+    background: var(--hover-bg);
 }
 
 /* ========================================
@@ -192,29 +259,35 @@ tr:hover {
 .badge {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 6px 14px;
-    border-radius: 30px;
-    font-size: 0.8rem;
-    font-weight: 800;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
 }
 
 .badge-primary {
-    background: rgba(255, 204, 0, 0.1);
-    color: var(--primary-yellow);
-    border: 1px solid rgba(255, 204, 0, 0.2);
+    background: rgba(27, 42, 74, 0.08);
+    color: var(--primary);
+    border: 1px solid rgba(27, 42, 74, 0.12);
 }
 
 .badge-success {
-    background: rgba(46, 204, 113, 0.1);
-    color: #2ecc71;
-    border: 1px solid rgba(46, 204, 113, 0.2);
+    background: rgba(72, 187, 120, 0.1);
+    color: #2F855A;
+    border: 1px solid rgba(72, 187, 120, 0.15);
 }
 
 .badge-danger {
-    background: rgba(231, 76, 60, 0.1);
-    color: #e74c3c;
-    border: 1px solid rgba(231, 76, 60, 0.2);
+    background: rgba(245, 101, 101, 0.1);
+    color: #C53030;
+    border: 1px solid rgba(245, 101, 101, 0.15);
+}
+
+.badge-info {
+    background: rgba(66, 153, 225, 0.1);
+    color: #2B6CB0;
+    border: 1px solid rgba(66, 153, 225, 0.15);
 }
 
 /* ========================================
@@ -227,8 +300,8 @@ tr:hover {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.85);
-    backdrop-filter: blur(8px);
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
     z-index: 10000;
     align-items: center;
     justify-content: center;
@@ -237,62 +310,64 @@ tr:hover {
 
 .modal.active {
     display: flex;
-    animation: fadeIn 0.3s ease;
+    animation: fadeIn 0.2s ease;
 }
 
 .modal-content {
     background: var(--card-bg);
     width: 95%;
-    max-width: 800px;
+    max-width: 700px;
     max-height: 90vh;
     border-radius: var(--radius-lg);
     border: 1px solid var(--border-color);
     position: relative;
     overflow-y: auto;
     padding: 0;
-    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
 }
 
 .modal-header {
-    padding: 25px 30px;
-    background: #111;
+    padding: 20px 24px;
+    background: var(--primary);
     border-bottom: 1px solid var(--border-color);
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
-.modal-header h2 {
-    color: var(--primary-yellow);
-    font-size: 1.4rem;
+.modal-header h2,
+.modal-header h3 {
+    color: var(--text-on-primary);
+    font-size: 1.2rem;
     margin: 0;
 }
 
 .modal-body {
-    padding: 30px;
+    padding: 24px;
 }
 
 .modal-footer {
-    padding: 20px 30px;
-    background: #111;
+    padding: 16px 24px;
+    background: var(--hover-bg);
     border-top: 1px solid var(--border-color);
     display: flex;
     justify-content: flex-end;
-    gap: 15px;
+    gap: 10px;
 }
 
-.close-btn {
+.close-btn,
+.modal-close {
     background: none;
     border: none;
-    color: var(--text-muted);
-    font-size: 1.8rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.5rem;
     cursor: pointer;
     transition: var(--transition);
 }
 
-.close-btn:hover {
-    color: var(--danger);
-    transform: rotate(90deg);
+.close-btn:hover,
+.modal-close:hover {
+    color: #fff;
 }
 
 @keyframes fadeIn {
@@ -306,84 +381,127 @@ tr:hover {
 }
 
 /* ========================================
-   أدوات المربي (Question Builder Extras)
+   منشئ الأسئلة (Question Builder)
    ======================================== */
 .question-type-selector {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 10px;
     margin-top: 10px;
 }
 
 .question-type-btn {
-    background: #151515;
-    border: 1px solid var(--border-color);
-    padding: 15px 10px;
-    border-radius: var(--radius-md);
+    background: var(--card-bg);
+    border: 1.5px solid var(--border-color);
+    padding: 14px 10px;
+    border-radius: 8px;
     text-align: center;
     cursor: pointer;
     transition: var(--transition);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
+}
+
+.question-type-btn:hover {
+    border-color: var(--accent);
+    background: rgba(59, 130, 246, 0.04);
 }
 
 .question-type-btn.active {
-    background: rgba(255, 204, 0, 0.15);
-    border-color: var(--primary-yellow);
-    color: var(--primary-yellow);
-    box-shadow: 0 4px 15px rgba(255, 204, 0, 0.2);
+    background: rgba(59, 130, 246, 0.08);
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.1);
 }
 
 .question-type-btn .icon {
-    font-size: 1.6rem;
+    font-size: 1.5rem;
 }
 
 .option-row {
     display: flex;
     align-items: center;
-    gap: 15px;
-    background: #151515;
-    padding: 15px;
-    border-radius: var(--radius-sm);
-    margin-bottom: 12px;
+    gap: 12px;
+    background: var(--hover-bg);
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 10px;
     border: 1px solid var(--border-color);
 }
 
 .option-row:focus-within {
-    border-color: var(--primary-yellow);
+    border-color: var(--accent);
 }
 
 .option-row input[type="radio"] {
-    width: 20px;
-    height: 20px;
-    accent-color: var(--primary-yellow);
+    width: 18px;
+    height: 18px;
+    accent-color: var(--secondary);
 }
 
 .image-upload-area {
     border: 2px dashed var(--border-color);
-    padding: 40px;
+    padding: 35px;
     border-radius: var(--radius-md);
     text-align: center;
     cursor: pointer;
     transition: var(--transition);
-    background: #121212;
+    background: var(--hover-bg);
 }
 
 .image-upload-area:hover {
-    border-color: var(--primary-yellow);
-    background: rgba(255, 204, 0, 0.03);
+    border-color: var(--accent);
+    background: rgba(59, 130, 246, 0.03);
 }
 
 .image-upload-area .upload-icon {
-    font-size: 3rem;
-    color: var(--primary-yellow);
-    margin-bottom: 15px;
+    font-size: 2.5rem;
+    color: var(--accent);
+    margin-bottom: 12px;
 }
 
 .form-row {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 20px;
+    gap: 16px;
+}
+
+/* ========================================
+   تنبيهات (Alerts)
+   ======================================== */
+.alert {
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+}
+
+.alert-success {
+    background: rgba(72, 187, 120, 0.1);
+    color: #2F855A;
+    border: 1px solid rgba(72, 187, 120, 0.2);
+}
+
+.alert-error {
+    background: rgba(245, 101, 101, 0.1);
+    color: #C53030;
+    border: 1px solid rgba(245, 101, 101, 0.2);
+}
+
+.alert-info {
+    background: rgba(66, 153, 225, 0.1);
+    color: #2B6CB0;
+    border: 1px solid rgba(66, 153, 225, 0.2);
+}
+
+.alert-warning {
+    background: rgba(236, 201, 75, 0.1);
+    color: #975A16;
+    border: 1px solid rgba(236, 201, 75, 0.2);
 }

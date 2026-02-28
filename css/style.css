@@ -1,5 +1,6 @@
 /* ========================================
    تنسيقات عامة (General Styles)
+   هوية مستوحاة من ClassMarker
    ======================================== */
 * {
     margin: 0;
@@ -10,7 +11,7 @@
 
 body {
     background: var(--dark-bg);
-    color: var(--text-white);
+    color: var(--text-dark);
     direction: rtl;
     line-height: 1.6;
 }
@@ -18,13 +19,28 @@ body {
 .container {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 30px 20px;
+    padding: 25px 20px;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.page-title {
+    font-size: 1.8rem;
+    color: var(--text-dark);
+    margin: 0;
 }
 
 @media (max-width: 1024px) {
     body {
-        padding-top: 60px !important;
-        padding-bottom: 70px !important;
+        padding-top: 56px !important;
+        padding-bottom: 65px !important;
     }
 }
 
@@ -33,25 +49,32 @@ body {
    ======================================== */
 .desktop-tabs {
     display: flex;
-    gap: 12px;
-    margin-bottom: 30px;
+    gap: 8px;
+    margin-bottom: 25px;
 }
 
 .tab {
     background: var(--card-bg);
     border: 1px solid var(--border-color);
     color: var(--text-muted);
-    padding: 12px 25px;
-    border-radius: var(--radius-sm);
+    padding: 10px 20px;
+    border-radius: 6px;
     cursor: pointer;
     transition: var(--transition);
     font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.tab:hover {
+    border-color: #CBD5E0;
+    color: var(--primary);
+    background: var(--hover-bg);
 }
 
 .tab.active {
-    background: var(--primary-yellow);
-    color: var(--text-dark);
-    border-color: var(--primary-yellow);
+    background: var(--primary);
+    color: var(--text-on-primary);
+    border-color: var(--primary);
 }
 
 /* ========================================
@@ -60,7 +83,7 @@ body {
 .mobile-tab-selector {
     display: none;
     position: relative;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
 }
 
 @media (max-width: 768px) {
@@ -75,27 +98,29 @@ body {
 
 .selector-btn {
     width: 100%;
-    padding: 16px 20px;
-    background: #111;
-    border: 2px solid var(--primary-yellow);
-    border-radius: 14px;
-    color: var(--primary-yellow);
+    padding: 14px 18px;
+    background: var(--card-bg);
+    border: 1.5px solid var(--primary);
+    border-radius: 8px;
+    color: var(--primary);
     display: flex;
     justify-content: space-between;
     align-items: center;
     font-weight: 700;
+    cursor: pointer;
 }
 
 .tab-dropdown {
     display: none;
     position: absolute;
-    top: calc(100% + 8px);
+    top: calc(100% + 6px);
     left: 0;
     right: 0;
-    background: #0f0f0f;
-    border: 1px solid var(--primary-yellow);
-    border-radius: 14px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
     z-index: 1001;
+    box-shadow: var(--shadow-lg);
 }
 
 .tab-dropdown.active {
@@ -103,14 +128,28 @@ body {
 }
 
 .tab-dropdown-item {
-    padding: 15px 20px;
-    border-bottom: 1px solid #222;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--border-color);
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
+    cursor: pointer;
+    color: var(--text-dark);
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.tab-dropdown-item:last-child {
+    border-bottom: none;
+}
+
+.tab-dropdown-item:hover {
+    background: var(--hover-bg);
 }
 
 .tab-dropdown-item.active {
-    background: rgba(255, 204, 0, 0.15);
-    color: var(--primary-yellow);
+    background: rgba(97, 208, 155, 0.08);
+    color: #2F855A;
+    font-weight: 700;
+    border-right: 3px solid var(--secondary);
 }

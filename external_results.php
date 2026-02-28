@@ -9,6 +9,7 @@ if (!isset($_SESSION['teacher_id'])) {
 }
 
 $teacher_id = $_SESSION['teacher_id'];
+$teacher_name = $_SESSION['teacher_name'] ?? 'المعلم';
 $is_admin = $_SESSION['is_admin'] ?? false;
 
 try {
@@ -180,362 +181,216 @@ if (isset($_GET['exam_id'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>النتائج الخارجية - نظام الاختبارات</title>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <?php include 'includes/common_css.php'; ?>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Tajawal', sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
-        }
-        
         .container {
             max-width: 1400px;
             margin: 0 auto;
+            padding: 20px;
+        }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary);
+            font-size: 1.1em;
+            font-weight: 700;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
         }
         
-        .header {
-            background: white;
-            padding: 20px 30px;
-            border-radius: 15px;
-            margin-bottom: 20px;
+        .header-section {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 24px;
+            padding: 18px 24px;
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-section h2 {
+            color: var(--primary);
+            margin: 0;
+            font-weight: 700;
+            font-size: 1.3em;
         }
         
-        .header h1 {
-            color: #2c3e50;
-            font-size: 1.8em;
+        .exam-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .exam-item {
+            padding: 14px;
+            background: var(--hover-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: var(--transition);
         }
         
-        .header-links a {
-            color: #667eea;
-            text-decoration: none;
-            margin-right: 20px;
-            font-weight: 500;
-            transition: color 0.3s;
+        .exam-item:hover {
+            border-color: var(--accent);
+            background: rgba(59, 130, 246, 0.04);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-sm);
         }
         
-        .header-links a:hover {
-            color: #764ba2;
+        .exam-item.active {
+            border-color: var(--secondary);
+            background: rgba(97, 208, 155, 0.08);
+            box-shadow: 0 2px 8px rgba(97, 208, 155, 0.15);
+        }
+
+        .exam-item h4 {
+            color: var(--text-dark);
+            margin-bottom: 6px;
+            font-size: 0.95em;
+        }
+
+        .exam-item .meta {
+            font-size: 0.8em;
+            color: var(--text-muted);
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 16px;
         }
         
-        .alert {
-            padding: 15px 20px;
-            border-radius: 10px;
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 50px 30px;
+            color: var(--text-muted);
+            background: var(--hover-bg);
+            border-radius: var(--radius-md);
+            border: 2px dashed var(--border-color);
+        }
+        
+        .empty-state i {
+            font-size: 3.5em;
+            margin-bottom: 16px;
+            color: var(--accent);
+            display: block;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
             margin-bottom: 20px;
-            font-weight: 500;
         }
         
-        .alert-success {
-            background: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 16px 12px;
+            border-radius: 8px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-3px);
         }
         
-        .alert-error {
-            background: #f8d7da;
-            color: #721c24;
-            border: 1px solid #f5c6cb;
+        .stat-card .number {
+            font-size: 1.6em;
+            font-weight: 800;
+            color: var(--primary);
+            display: block;
+            margin-bottom: 4px;
         }
         
+        .stat-card .label {
+            font-size: 0.8em;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .grade-excellent { color: #2F855A; font-weight: 700; }
+        .grade-very-good { color: #2B6CB0; font-weight: 700; }
+        .grade-good { color: #975A16; font-weight: 700; }
+        .grade-pass { color: #C05621; font-weight: 700; }
+        .grade-fail { color: #C53030; font-weight: 700; }
+
+        .section-title {
+            color: var(--primary);
+            font-weight: 700;
+            margin: 20px 0 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 1.05em;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
         .grid {
             display: grid;
-            grid-template-columns: 350px 1fr;
+            grid-template-columns: 320px 1fr;
             gap: 20px;
         }
-        
+
         @media (max-width: 1024px) {
             .grid {
                 grid-template-columns: 1fr;
             }
         }
-        
-        .card {
-            background: white;
-            border-radius: 15px;
-            padding: 25px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
-        
-        .card-title {
-            color: #2c3e50;
-            font-size: 1.3em;
-            margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid #eee;
-        }
-        
-        .form-group {
-            margin-bottom: 15px;
-        }
-        
-        .form-group label {
-            display: block;
-            margin-bottom: 5px;
-            font-weight: 500;
-            color: #34495e;
-        }
-        
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid #e0e0e0;
-            border-radius: 8px;
-            font-size: 1em;
-            font-family: inherit;
-            transition: border-color 0.3s;
-        }
-        
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: #667eea;
-        }
-        
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-        
-        .btn {
-            padding: 12px 25px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 1em;
-            font-family: inherit;
-            font-weight: 500;
-            transition: all 0.3s;
-        }
-        
-        .btn-primary {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-        }
-        
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-        }
-        
-        .btn-success {
-            background: #27ae60;
-            color: white;
-        }
-        
-        .btn-danger {
-            background: #e74c3c;
-            color: white;
-        }
-        
-        .btn-info {
-            background: #3498db;
-            color: white;
-        }
-        
-        .btn-sm {
-            padding: 8px 15px;
-            font-size: 0.9em;
-        }
-        
-        .btn-block {
-            width: 100%;
-        }
-        
-        .exam-list {
-            list-style: none;
-        }
-        
-        .exam-item {
-            padding: 15px;
-            border: 2px solid #eee;
-            border-radius: 10px;
-            margin-bottom: 10px;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-        
-        .exam-item:hover {
-            border-color: #667eea;
-            background: #f8f9ff;
-        }
-        
-        .exam-item.active {
-            border-color: #667eea;
-            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
-        }
-        
-        .exam-item h4 {
-            color: #2c3e50;
-            margin-bottom: 5px;
-        }
-        
-        .exam-item .meta {
-            font-size: 0.9em;
-            color: #7f8c8d;
-        }
-        
-        .exam-item .meta span {
-            margin-left: 15px;
-        }
-        
-        .table-container {
-            overflow-x: auto;
-        }
-        
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        
-        th, td {
-            padding: 12px;
-            text-align: right;
-            border-bottom: 1px solid #eee;
-        }
-        
-        th {
-            background: #f8f9fa;
-            font-weight: 600;
-            color: #2c3e50;
-        }
-        
-        tr:hover {
-            background: #f8f9ff;
-        }
-        
-        .grade-excellent { color: #27ae60; font-weight: bold; }
-        .grade-very-good { color: #2980b9; font-weight: bold; }
-        .grade-good { color: #f39c12; font-weight: bold; }
-        .grade-pass { color: #e67e22; font-weight: bold; }
-        .grade-fail { color: #e74c3c; font-weight: bold; }
-        
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 15px;
-            margin-bottom: 20px;
-        }
-        
-        .stat-card {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 20px;
-            border-radius: 12px;
-            text-align: center;
-        }
-        
-        .stat-card.excellent { background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%); }
-        .stat-card.very-good { background: linear-gradient(135deg, #2980b9 0%, #3498db 100%); }
-        .stat-card.good { background: linear-gradient(135deg, #f39c12 0%, #f1c40f 100%); }
-        .stat-card.pass { background: linear-gradient(135deg, #e67e22 0%, #d35400 100%); }
-        .stat-card.fail { background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); }
-        
-        .stat-card .number {
-            font-size: 2em;
-            font-weight: bold;
-        }
-        
-        .stat-card .label {
-            font-size: 0.9em;
-            opacity: 0.9;
-        }
-        
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.5);
-            z-index: 1000;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .modal.active {
-            display: flex;
-        }
-        
-        .modal-content {
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-            max-width: 700px;
-            width: 90%;
-            max-height: 90vh;
-            overflow-y: auto;
-        }
-        
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-        
-        .modal-close {
-            background: none;
-            border: none;
-            font-size: 1.5em;
-            cursor: pointer;
-            color: #999;
-        }
-        
-        .section-title {
-            color: #667eea;
-            font-size: 1.1em;
-            margin: 20px 0 10px;
-            padding-bottom: 5px;
-            border-bottom: 2px solid #eee;
-        }
-        
-        .actions {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
-        
-        .empty-state {
-            text-align: center;
-            padding: 40px;
-            color: #7f8c8d;
-        }
-        
-        .empty-state i {
-            font-size: 3em;
-            margin-bottom: 15px;
-        }
     </style>
 </head>
 <body>
-        <?php
+    <?php
         // الهيدر المتجاوب الجديد (يظهر على الموبايل والتابلت فقط)
-    $currentPage = 'external_results';
+    $currentPage = 'external';
     include 'includes/responsive_header.php';
     ?>
+
+    <!-- الهيدر للديسكتوب فقط -->
+    <header class="header desktop-header">
+        <h1><i class="fas fa-file-import"></i> النتائج الخارجية</h1>
+        <div class="header-links">
+            <a href="index.php"><i class="fas fa-home"></i> الرئيسية</a>
+            <a href="index.php?tab=dashboard"><i class="fas fa-user-shield"></i> لوحة التحكم</a>
+            <a href="results.php"><i class="fas fa-chart-bar"></i> النتائج</a>
+            <a href="external_results.php" class="active"><i class="fas fa-file-import"></i> نتائج خارجية</a>
+            <a href="guide.php"><i class="fas fa-book-open"></i> الدليل</a>
+        </div>
+        <div class="user-info">
+            <span><i class="fas fa-user-circle"></i> <?php echo htmlspecialchars($teacher_name); ?><?php if ($is_admin): ?> <span class="badge">مدير</span><?php endif; ?></span>
+            <a href="logout.php" class="logout-btn"><i class="fas fa-sign-out-alt"></i> خروج</a>
+        </div>
+    </header>
+
     <div class="container">
-        <div class="header">
-            <h1>📥 النتائج الخارجية</h1>
-            <div class="header-links">
-                <a href="admin.php">🎛️ لوحة التحكم</a>
-                <a href="results.php">📊 نتائج الاختبارات</a>
-                <a href="index.php">🏠 الرئيسية</a>
+        <div class="header-section">
+            <h2>📥 نظام النتائج الخارجية</h2>
+            <div class="actions">
+                <button class="btn btn-primary" onclick="openAddExamModal()">➕ إضافة اختبار جديد</button>
             </div>
         </div>
         
@@ -551,19 +406,12 @@ if (isset($_GET['exam_id'])) {
             <!-- القائمة الجانبية -->
             <div>
                 <div class="card">
-                    <h3 class="card-title">➕ إضافة اختبار خارجي</h3>
-                    <button class="btn btn-primary btn-block" onclick="openAddExamModal()">
-                        إضافة اختبار جديد
-                    </button>
-                </div>
-                
-                <div class="card" style="margin-top: 20px;">
-                    <h3 class="card-title">📋 الاختبارات الخارجية</h3>
+                    <h3 class="card-title"><i class="fas fa-list-check"></i> الاختبارات الخارجية</h3>
                     
                     <?php if (empty($exams)): ?>
                         <div class="empty-state">
+                            <i class="fas fa-folder-open"></i>
                             <p>لا توجد اختبارات خارجية</p>
-                            <p>اضغط على "إضافة اختبار جديد" للبدء</p>
                         </div>
                     <?php else: ?>
                         <ul class="exam-list">
@@ -720,9 +568,10 @@ if (isset($_GET['exam_id'])) {
                 <?php else: ?>
                     <div class="card">
                         <div class="empty-state">
-                            <h2>📥 نظام النتائج الخارجية</h2>
+                            <i class="fas fa-file-import"></i>
+                            <h2>نظام النتائج الخارجية</h2>
                             <p>يمكنك من هنا استيراد نتائج اختبارات من مصادر خارجية وتحليلها</p>
-                            <p>اختر اختباراً من القائمة أو أضف اختباراً جديداً</p>
+                            <p>اختر اختباراً من القائمة أو أضف اختباراً جديداً للبدء</p>
                         </div>
                     </div>
                 <?php endif; ?>

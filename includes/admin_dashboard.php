@@ -172,139 +172,149 @@ try {
 ?>
 
 <!-- مرحباً -->
-<div style="margin-bottom: 35px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px;">
-    <h2 style="font-size: 2rem; color: var(--primary-yellow); margin-bottom: 8px; font-weight: 800;">
+<div style="margin-bottom: 30px; border-bottom: 1px solid var(--border-color); padding-bottom: 18px;">
+    <h2 style="font-size: 1.8rem; color: var(--primary); margin-bottom: 6px; font-weight: 700;">
        <i class="fas fa-chart-pie"></i> نظرة عامة على النظام
     </h2>
-    <p style="color: var(--text-muted); font-size: 1.1rem; margin: 0;">
+    <p style="color: var(--text-muted); font-size: 1rem; margin: 0;">
         <i class="fas fa-calendar-day"></i> <?php echo date('l, j F Y'); ?> | 
         <i class="fas fa-user-tag"></i> <?php echo $is_admin ? 'مدير النظام' : 'معلم المادة'; ?>
     </p>
 </div>
 
 <!-- البطاقات الإحصائية الرئيسية -->
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 25px; margin-bottom: 40px;">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 30px;">
     
     <!-- طلاب مختبرين -->
-    <div class="card" style="background: linear-gradient(135deg, #1a1a1a 0%, #000 100%); border: 1px solid var(--border-color); border-bottom: 4px solid var(--primary-yellow);">
+    <div class="card" style="border-right: 4px solid var(--primary); padding: 20px;">
         <div style="display: flex; justify-content: space-between; align-items: center;">
             <div>
-                <div style="font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">طالب مختبر</div>
-                <div style="font-size: 2.2rem; font-weight: 800; color: var(--text-white); margin: 5px 0;"><?php echo number_format($totalStudents); ?></div>
+                <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">طالب مختبر</div>
+                <div style="font-size: 2rem; font-weight: 800; color: var(--primary);"><?php echo number_format($totalStudents); ?></div>
             </div>
-            <div style="width: 60px; height: 60px; background: rgba(255, 204, 0, 0.1); border-radius: 15px; display: flex; align-items: center; justify-content: center;">
-                <i class="fas fa-user-graduate" style="font-size: 1.8rem; color: var(--primary-yellow);"></i>
+            <div style="width: 56px; height: 56px; background: rgba(27, 42, 74, 0.15); border-radius: 14px; display: flex; align-items: center; justify-content: center;">
+                <i class="fas fa-user-graduate" style="font-size: 1.8rem; color: var(--primary);"></i>
             </div>
         </div>
     </div>
     
     <!-- اختبارات مكتملة -->
-    <div class="card" style="background: linear-gradient(135deg, #1a1a1a 0%, #000 100%); border: 1px solid var(--border-color); border-bottom: 4px solid var(--success-green);">
+    <div class="card" style="border-right: 4px solid var(--secondary); padding: 20px;">
         <div style="display: flex; justify-content: space-between; align-items: center;">
             <div>
-                <div style="font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">اختبار مكتمل</div>
-                <div style="font-size: 2.2rem; font-weight: 800; color: var(--text-white); margin: 5px 0;"><?php echo number_format($totalSessions); ?></div>
+                <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">اختبار مكتمل</div>
+                <div style="font-size: 2rem; font-weight: 800; color: #2F855A;"><?php echo number_format($totalSessions); ?></div>
             </div>
-            <div style="width: 60px; height: 60px; background: rgba(0, 200, 81, 0.1); border-radius: 15px; display: flex; align-items: center; justify-content: center;">
-                <i class="fas fa-check-double" style="font-size: 1.8rem; color: var(--success-green);"></i>
+            <div style="width: 56px; height: 56px; background: rgba(97, 208, 155, 0.2); border-radius: 14px; display: flex; align-items: center; justify-content: center;">
+                <i class="fas fa-check-double" style="font-size: 1.8rem; color: #2F855A;"></i>
             </div>
         </div>
     </div>
     
     <!-- متوسط الدرجات -->
-    <div class="card" style="background: linear-gradient(135deg, #1a1a1a 0%, #000 100%); border: 1px solid var(--border-color); border-bottom: 4px solid #3498db;">
+    <div class="card" style="border-right: 4px solid var(--accent); padding: 20px;">
         <div style="display: flex; justify-content: space-between; align-items: center;">
             <div>
-                <div style="font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">متوسط الدرجات</div>
-                <div style="font-size: 2.2rem; font-weight: 800; color: var(--text-white); margin: 5px 0;"><?php echo $avgScore; ?>%</div>
+                <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">متوسط الدرجات</div>
+                <div style="font-size: 2rem; font-weight: 800; color: var(--accent);"><?php echo $avgScore; ?>%</div>
             </div>
-            <div style="width: 60px; height: 60px; background: rgba(52, 152, 219, 0.1); border-radius: 15px; display: flex; align-items: center; justify-content: center;">
-                <i class="fas fa-percentage" style="font-size: 1.8rem; color: #3498db;"></i>
+            <div style="width: 56px; height: 56px; background: rgba(59, 130, 246, 0.15); border-radius: 14px; display: flex; align-items: center; justify-content: center;">
+                <i class="fas fa-percentage" style="font-size: 1.8rem; color: var(--accent);"></i>
             </div>
         </div>
     </div>
     
     <!-- نسبة النجاح -->
-    <div class="card" style="background: linear-gradient(135deg, #1a1a1a 0%, #000 100%); border: 1px solid var(--border-color); border-bottom: 4px solid var(--primary-yellow);">
+    <div class="card" style="border-right: 4px solid var(--warning); padding: 20px;">
         <div style="display: flex; justify-content: space-between; align-items: center;">
             <div>
-                <div style="font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">نسبة النجاح</div>
-                <div style="font-size: 2.2rem; font-weight: 800; color: var(--text-white); margin: 5px 0;"><?php echo $passRate; ?>%</div>
+                <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">نسبة النجاح</div>
+                <div style="font-size: 2rem; font-weight: 800; color: #975A16;"><?php echo $passRate; ?>%</div>
             </div>
-            <div style="width: 60px; height: 60px; background: rgba(255, 204, 0, 0.1); border-radius: 15px; display: flex; align-items: center; justify-content: center;">
-                <i class="fas fa-trophy" style="font-size: 1.8rem; color: var(--primary-yellow);"></i>
+            <div style="width: 56px; height: 56px; background: rgba(236, 201, 75, 0.2); border-radius: 14px; display: flex; align-items: center; justify-content: center;">
+                <i class="fas fa-trophy" style="font-size: 1.8rem; color: #B7791F;"></i>
             </div>
         </div>
     </div>
 </div>
 
-<!-- البطاقات الصغيرة والرسوم البيانية -->
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; margin-bottom: 40px;">
+<!-- البطاقات الصغيرة -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-bottom: 30px;">
     
-    <div class="card" style="background: #111; text-align: center; border: 1px solid var(--border-color);">
-        <div style="font-size: 1.5rem; color: var(--primary-yellow); margin-bottom: 10px;"><i class="fas fa-question-circle"></i></div>
-        <div style="font-size: 1.8rem; font-weight: 700; color: white;"><?php echo number_format($totalQuestions); ?></div>
-        <div style="font-size: 0.85rem; color: var(--text-muted);">سؤال مسجل</div>
+    <div class="card" style="text-align: center; padding: 20px;">
+        <div style="width: 50px; height: 50px; background: rgba(27, 42, 74, 0.12); border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px;">
+            <i class="fas fa-question-circle" style="font-size: 1.6rem; color: var(--primary);"></i>
+        </div>
+        <div style="font-size: 1.6rem; font-weight: 800; color: var(--text-dark);"><?php echo number_format($totalQuestions); ?></div>
+        <div style="font-size: 0.8rem; color: var(--text-muted);">سؤال مسجل</div>
     </div>
     
-    <div class="card" style="background: #111; text-align: center; border: 1px solid var(--border-color);">
-        <div style="font-size: 1.5rem; color: #3498db; margin-bottom: 10px;"><i class="fas fa-file-alt"></i></div>
-        <div style="font-size: 1.8rem; font-weight: 700; color: white;"><?php echo number_format($totalExams); ?></div>
-        <div style="font-size: 0.85rem; color: var(--text-muted);">اختبار نشط</div>
+    <div class="card" style="text-align: center; padding: 20px;">
+        <div style="width: 50px; height: 50px; background: rgba(59, 130, 246, 0.12); border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px;">
+            <i class="fas fa-file-alt" style="font-size: 1.6rem; color: var(--accent);"></i>
+        </div>
+        <div style="font-size: 1.6rem; font-weight: 800; color: var(--text-dark);"><?php echo number_format($totalExams); ?></div>
+        <div style="font-size: 0.8rem; color: var(--text-muted);">اختبار نشط</div>
     </div>
     
-    <div class="card" style="background: #111; text-align: center; border: 1px solid var(--border-color);">
-        <div style="font-size: 1.5rem; color: var(--success-green); margin-bottom: 10px;"><i class="fas fa-book"></i></div>
-        <div style="font-size: 1.8rem; font-weight: 700; color: white;"><?php echo number_format($totalSubjects); ?></div>
-        <div style="font-size: 0.85rem; color: var(--text-muted);">مادة تعليمية</div>
+    <div class="card" style="text-align: center; padding: 20px;">
+        <div style="width: 50px; height: 50px; background: rgba(97, 208, 155, 0.15); border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px;">
+            <i class="fas fa-book" style="font-size: 1.6rem; color: #2F855A;"></i>
+        </div>
+        <div style="font-size: 1.6rem; font-weight: 800; color: var(--text-dark);"><?php echo number_format($totalSubjects); ?></div>
+        <div style="font-size: 0.8rem; color: var(--text-muted);">مادة تعليمية</div>
     </div>
     
-    <div class="card" style="background: #111; text-align: center; border: 1px solid var(--border-color);">
-        <div style="font-size: 1.5rem; color: #e74c3c; margin-bottom: 10px;"><i class="fas fa-fire"></i></div>
-        <div style="font-size: 1.8rem; font-weight: 700; color: white;"><?php echo $topScore; ?>%</div>
-        <div style="font-size: 0.85rem; color: var(--text-muted);">أعلى إنجاز</div>
+    <div class="card" style="text-align: center; padding: 20px;">
+        <div style="width: 50px; height: 50px; background: rgba(245, 101, 101, 0.12); border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px;">
+            <i class="fas fa-fire" style="font-size: 1.6rem; color: #C53030;"></i>
+        </div>
+        <div style="font-size: 1.6rem; font-weight: 800; color: var(--text-dark);"><?php echo $topScore; ?>%</div>
+        <div style="font-size: 0.8rem; color: var(--text-muted);">أعلى إنجاز</div>
     </div>
     
     <?php if ($needsGrading > 0): ?>
-    <div class="card" style="background: rgba(255, 204, 0, 0.05); text-align: center; border: 1px solid var(--primary-yellow); animation: pulse 2s infinite;">
-        <div style="font-size: 1.5rem; color: var(--primary-yellow); margin-bottom: 10px;"><i class="fas fa-hourglass-half"></i></div>
-        <div style="font-size: 1.8rem; font-weight: 700; color: var(--primary-yellow);"><?php echo $needsGrading; ?></div>
-        <div style="font-size: 0.85rem; color: var(--primary-yellow);">في انتظار التصحيح</div>
+    <div class="card" style="text-align: center; padding: 20px; border: 1.5px solid var(--warning); animation: pulse 2s infinite;">
+        <div style="width: 50px; height: 50px; background: rgba(236, 201, 75, 0.2); border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px;">
+            <i class="fas fa-hourglass-half" style="font-size: 1.6rem; color: #B7791F;"></i>
+        </div>
+        <div style="font-size: 1.6rem; font-weight: 800; color: #975A16;"><?php echo $needsGrading; ?></div>
+        <div style="font-size: 0.8rem; color: #975A16;">في انتظار التصحيح</div>
     </div>
     <?php endif; ?>
 </div>
 
 <!-- الرسوم البيانية -->
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 30px; margin-bottom: 40px;">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 20px; margin-bottom: 30px;">
     
-    <!-- رسم دائري - توزيع التقديرات -->
-    <div class="card" style="background: #111; border: 1px solid var(--border-color);">
-        <h3 style="font-size: 1.25rem; color: var(--primary-yellow); margin-bottom: 25px;">
-            <i class="fas fa-chart-donut"></i> توزيع مستويات الطلاب
+    <!-- رسم دائري -->
+    <div class="card">
+        <h3 style="font-size: 1.1rem; color: var(--primary); margin-bottom: 20px; font-weight: 700;">
+            <i class="fas fa-chart-pie"></i> توزيع مستويات الطلاب
         </h3>
-        <div style="position: relative; height: 320px;">
+        <div style="position: relative; height: 300px;">
             <canvas id="gradeChart"></canvas>
         </div>
     </div>
     
-    <!-- رسم أعمدة - أداء المواد -->
-    <div class="card" style="background: #111; border: 1px solid var(--border-color);">
-        <h3 style="font-size: 1.25rem; color: var(--primary-yellow); margin-bottom: 25px;">
+    <!-- رسم أعمدة -->
+    <div class="card">
+        <h3 style="font-size: 1.1rem; color: var(--primary); margin-bottom: 20px; font-weight: 700;">
             <i class="fas fa-chart-bar"></i> كفاءة المواد (المتوسط %)
         </h3>
-        <div style="position: relative; height: 320px;">
+        <div style="position: relative; height: 300px;">
             <canvas id="subjectChart"></canvas>
         </div>
     </div>
 </div>
 
 <!-- جدول أحدث النتائج -->
-<div class="card" style="background: #111; border: 1px solid var(--border-color); margin-bottom: 40px;">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
-        <h3 style="font-size: 1.25rem; color: var(--primary-yellow); margin: 0;">
+<div class="card" style="margin-bottom: 30px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h3 style="font-size: 1.1rem; color: var(--primary); margin: 0; font-weight: 700;">
             <i class="fas fa-history"></i> آخر نشاطات الطلاب
         </h3>
-        <a href="results.php" class="btn btn-secondary btn-sm" style="font-size: 0.8rem;">مشاهدة الكل <i class="fas fa-arrow-left"></i></a>
+        <a href="results.php" class="btn btn-sm btn-outline" style="font-size: 0.8rem;">مشاهدة الكل <i class="fas fa-arrow-left"></i></a>
     </div>
     
     <div style="overflow-x: auto;">
@@ -320,20 +330,20 @@ try {
             <tbody>
                 <?php foreach ($recentSessions as $session): 
                     $pct = $session['percentage'] ?? 0;
-                    if ($pct >= 90) { $grade = 'ممتاز'; $color = '#2ecc71'; }
-                    elseif ($pct >= 80) { $grade = 'جيد جداً'; $color = '#3498db'; }
-                    elseif ($pct >= 60) { $grade = 'ناجح'; $color = '#ffcc00'; }
-                    else { $grade = 'راسب'; $color = '#ff4444'; }
+                    if ($pct >= 90) { $grade = 'ممتاز'; $color = '#2F855A'; }
+                    elseif ($pct >= 80) { $grade = 'جيد جداً'; $color = '#2B6CB0'; }
+                    elseif ($pct >= 60) { $grade = 'ناجح'; $color = '#975A16'; }
+                    else { $grade = 'راسب'; $color = '#C53030'; }
                 ?>
                 <tr>
                     <td>
-                        <div style="font-weight: 700;"><?php echo htmlspecialchars($session['student_name']); ?></div>
+                        <div style="font-weight: 600;"><?php echo htmlspecialchars($session['student_name']); ?></div>
                         <div style="font-size: 0.75rem; color: var(--text-muted);"><?php echo htmlspecialchars($session['class_name'] ?? 'لا يوجد فصل'); ?></div>
                     </td>
                     <td style="color: var(--text-muted);"><?php echo htmlspecialchars($session['exam_name'] ?? 'اختبار عام'); ?></td>
-                    <td style="text-align: center; font-weight: 800; color: <?php echo $color; ?>;"><?php echo $pct; ?>%</td>
+                    <td style="text-align: center; font-weight: 700; color: <?php echo $color; ?>;"><?php echo $pct; ?>%</td>
                     <td style="text-align: center;">
-                        <span class="badge" style="background: <?php echo $color; ?>; color: #000; font-size: 0.75rem;">
+                        <span style="background: <?php echo $color; ?>15; color: <?php echo $color; ?>; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; border: 1px solid <?php echo $color; ?>25;">
                             <?php echo $grade; ?>
                         </span>
                     </td>
@@ -344,54 +354,65 @@ try {
     </div>
 </div>
 
-<!-- روابط سريعة - إجراءات سريعة -->
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
-    <a href="javascript:void(0)" onclick="switchTab('questions');" class="card" style="text-decoration: none; display: flex; align-items: center; gap: 20px; transition: 0.3s; border: 1px solid var(--border-color); border-right: 5px solid var(--primary-yellow);">
-        <div style="width: 50px; height: 50px; background: rgba(255, 204, 0, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--primary-yellow);">
-            <i class="fas fa-plus"></i>
+<!-- روابط سريعة -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 30px;">
+    <a href="javascript:void(0)" onclick="switchTab('questions');" class="card" style="text-decoration: none; display: flex; align-items: center; gap: 16px; border-right: 4px solid var(--secondary); padding: 18px;">
+        <div style="width: 46px; height: 46px; background: rgba(97, 208, 155, 0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--secondary); flex-shrink: 0;">
+            <i class="fas fa-plus" style="font-size: 1.2rem;"></i>
         </div>
         <div>
-            <div style="font-weight: 700; color: white;">إضافة سؤال</div>
+            <div style="font-weight: 700; color: var(--text-dark);">إضافة سؤال</div>
             <div style="font-size: 0.8rem; color: var(--text-muted);">توسيع بنك الأسئلة الخاص بك</div>
         </div>
     </a>
     
-    <a href="javascript:void(0)" onclick="switchTab('exams');" class="card" style="text-decoration: none; display: flex; align-items: center; gap: 20px; transition: 0.3s; border: 1px solid var(--border-color); border-right: 5px solid var(--success-green);">
-        <div style="width: 50px; height: 50px; background: rgba(0, 200, 81, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--success-green);">
-            <i class="fas fa-file-signature"></i>
+    <a href="javascript:void(0)" onclick="switchTab('exams');" class="card" style="text-decoration: none; display: flex; align-items: center; gap: 16px; border-right: 4px solid var(--accent); padding: 18px;">
+        <div style="width: 46px; height: 46px; background: rgba(59, 130, 246, 0.08); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--accent); flex-shrink: 0;">
+            <i class="fas fa-file-signature" style="font-size: 1.2rem;"></i>
         </div>
         <div>
-            <div style="font-weight: 700; color: white;">إنشاء اختبار جديد</div>
+            <div style="font-weight: 700; color: var(--text-dark);">إنشاء اختبار جديد</div>
             <div style="font-size: 0.8rem; color: var(--text-muted);">تحويل الأسئلة إلى اختبار جاهز</div>
         </div>
     </a>
+    
+    <a href="results.php" class="card" style="text-decoration: none; display: flex; align-items: center; gap: 16px; border-right: 4px solid var(--primary); padding: 18px;">
+        <div style="width: 46px; height: 46px; background: rgba(27, 42, 74, 0.08); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--primary); flex-shrink: 0;">
+            <i class="fas fa-chart-bar" style="font-size: 1.2rem;"></i>
+        </div>
+        <div>
+            <div style="font-weight: 700; color: var(--text-dark);">عرض النتائج</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted);">تصفح نتائج الطلاب بالتفصيل</div>
+        </div>
+    </a>
 </div>
+
         <?php if (empty($subjectStats)): ?>
-            <div style="text-align: center; padding: 40px; color: #999;">
-                <div style="font-size: 3rem; margin-bottom: 10px;">📊</div>
+            <div style="text-align: center; padding: 40px; color: var(--text-muted);">
+                <div style="font-size: 2.5rem; margin-bottom: 10px;">📊</div>
                 <p>لا توجد بيانات كافية</p>
             </div>
         <?php else: ?>
             <?php foreach ($subjectStats as $stat): 
                 $avg = $stat['avg_score'] ?? 0;
-                if ($avg >= 90) $barColor = '#2ecc71';
-                elseif ($avg >= 80) $barColor = '#3498db';
-                elseif ($avg >= 70) $barColor = '#f39c12';
-                elseif ($avg >= 60) $barColor = '#e67e22';
-                else $barColor = '#e74c3c';
+                if ($avg >= 90) $barColor = '#2F855A';
+                elseif ($avg >= 80) $barColor = '#2B6CB0';
+                elseif ($avg >= 70) $barColor = '#975A16';
+                elseif ($avg >= 60) $barColor = '#C05621';
+                else $barColor = '#C53030';
             ?>
-            <div style="margin-bottom: 20px;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                    <span style="font-weight: 600; color: #333;"><?php echo htmlspecialchars($stat['name']); ?></span>
-                    <div style="display: flex; gap: 15px; font-size: 0.85rem; color: #666;">
+            <div style="margin-bottom: 16px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                    <span style="font-weight: 600; color: var(--text-dark);"><?php echo htmlspecialchars($stat['name']); ?></span>
+                    <div style="display: flex; gap: 12px; font-size: 0.8rem; color: var(--text-muted);">
                         <span>👥 <?php echo $stat['total_students']; ?></span>
                         <span style="font-weight: 700; color: <?php echo $barColor; ?>;"><?php echo $avg; ?>%</span>
                     </div>
                 </div>
-                <div style="background: #f0f0f0; border-radius: 10px; height: 12px; overflow: hidden;">
-                    <div style="background: <?php echo $barColor; ?>; height: 100%; border-radius: 10px; width: <?php echo $avg; ?>%; transition: width 1s ease;"></div>
+                <div style="background: var(--border-color); border-radius: 8px; height: 10px; overflow: hidden;">
+                    <div style="background: <?php echo $barColor; ?>; height: 100%; border-radius: 8px; width: <?php echo $avg; ?>%; transition: width 1s ease;"></div>
                 </div>
-                <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: #999; margin-top: 4px;">
+                <div style="display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-muted); margin-top: 3px;">
                     <span>نسبة النجاح: <?php echo $stat['pass_rate'] ?? 0; ?>%</span>
                     <span><?php echo $stat['total_students']; ?> طالب</span>
                 </div>
@@ -401,57 +422,13 @@ try {
     </div>
 </div>
 
-<!-- روابط سريعة -->
-<div style="background: white; border-radius: 20px; padding: 25px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); margin-bottom: 30px;">
-    <h3 style="font-size: 1.2rem; color: #333; margin-bottom: 20px;">⚡ إجراءات سريعة</h3>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
-        <a href="javascript:void(0)" onclick="openTab('questions'); if(typeof openModal === 'function') openModal('addQuestionModal');" 
-           style="display: flex; align-items: center; gap: 12px; padding: 18px; background: linear-gradient(135deg, #667eea22 0%, #764ba222 100%); border-radius: 15px; text-decoration: none; color: #333; transition: all 0.3s; border: 2px solid transparent;"
-           onmouseover="this.style.borderColor='#667eea'" onmouseout="this.style.borderColor='transparent'">
-            <span style="font-size: 2rem;">❓</span>
-            <div>
-                <div style="font-weight: 600;">إضافة سؤال</div>
-                <div style="font-size: 0.8rem; color: #666;">أضف سؤال جديد لاختباراتك</div>
-            </div>
-        </a>
-        <a href="javascript:void(0)" onclick="openTab('exams'); if(typeof openModal === 'function') openModal('addExamModal');"
-           style="display: flex; align-items: center; gap: 12px; padding: 18px; background: linear-gradient(135deg, #11998e22 0%, #38ef7d22 100%); border-radius: 15px; text-decoration: none; color: #333; transition: all 0.3s; border: 2px solid transparent;"
-           onmouseover="this.style.borderColor='#11998e'" onmouseout="this.style.borderColor='transparent'">
-            <span style="font-size: 2rem;">📝</span>
-            <div>
-                <div style="font-weight: 600;">إنشاء اختبار</div>
-                <div style="font-size: 0.8rem; color: #666;">أنشئ اختبار جديد</div>
-            </div>
-        </a>
-        <a href="results.php" 
-           style="display: flex; align-items: center; gap: 12px; padding: 18px; background: linear-gradient(135deg, #f093fb22 0%, #f5576c22 100%); border-radius: 15px; text-decoration: none; color: #333; transition: all 0.3s; border: 2px solid transparent;"
-           onmouseover="this.style.borderColor='#f5576c'" onmouseout="this.style.borderColor='transparent'">
-            <span style="font-size: 2rem;">📊</span>
-            <div>
-                <div style="font-weight: 600;">عرض النتائج</div>
-                <div style="font-size: 0.8rem; color: #666;">تصفح نتائج الطلاب</div>
-            </div>
-        </a>
-        <a href="index.php" 
-           style="display: flex; align-items: center; gap: 12px; padding: 18px; background: linear-gradient(135deg, #4facfe22 0%, #00f2fe22 100%); border-radius: 15px; text-decoration: none; color: #333; transition: all 0.3s; border: 2px solid transparent;"
-           onmouseover="this.style.borderColor='#4facfe'" onmouseout="this.style.borderColor='transparent'">
-            <span style="font-size: 2rem;">📱</span>
-            <div>
-                <div style="font-weight: 600;">عرض QR Code</div>
-                <div style="font-size: 0.8rem; color: #666;">اختر اختبار وشارك رمز QR</div>
-            </div>
-        </a>
-    </div>
-</div>
-
 <!-- Chart.js -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    // تكوين Chart.js للعربية
     Chart.defaults.font.family = "'Tajawal', sans-serif";
     
-    // 1. رسم دائري - توزيع التقديرات
+    // رسم دائري
     const gradeCtx = document.getElementById('gradeChart');
     if (gradeCtx) {
         new Chart(gradeCtx, {
@@ -465,35 +442,35 @@ document.addEventListener('DOMContentLoaded', function() {
                         <?php echo ($gradeDistribution['good'] + $gradeDistribution['acceptable']); ?>,
                         <?php echo $gradeDistribution['weak']; ?>
                     ],
-                    backgroundColor: ['#ffcc00', '#ffb300', '#ff9500', '#ff4444'],
+                    backgroundColor: ['#48BB78', '#4299E1', '#ECC94B', '#F56565'],
                     borderWidth: 2,
-                    borderColor: '#111',
+                    borderColor: '#fff',
                     borderRadius: 4,
-                    spacing: 5
+                    spacing: 4
                 }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                cutout: '70%',
+                cutout: '68%',
                 plugins: {
                     legend: {
                         position: 'bottom',
-                        labels: { color: '#aaa', padding: 20, font: { size: 12 } }
+                        labels: { color: '#718096', padding: 16, font: { size: 12 } }
                     },
                     tooltip: {
-                        backgroundColor: '#222',
-                        titleColor: '#ffcc00',
+                        backgroundColor: '#1B2A4A',
+                        titleColor: '#61D09B',
                         bodyColor: '#fff',
-                        padding: 15,
-                        displayColors: false
+                        padding: 12,
+                        displayColors: true
                     }
                 }
             }
         });
     }
     
-    // 2. رسم أعمدة - أداء المواد
+    // رسم أعمدة
     const subjectCtx = document.getElementById('subjectChart');
     if (subjectCtx) {
         new Chart(subjectCtx, {
@@ -503,10 +480,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 datasets: [{
                     label: 'متوسط الدرجات %',
                     data: [<?php echo implode(',', array_map(function($s) { return $s['avg_score'] ?? 0; }, $subjectStats)); ?>],
-                    backgroundColor: '#ffcc00',
-                    hoverBackgroundColor: '#ffb300',
-                    borderRadius: 8,
-                    barThickness: 25
+                    backgroundColor: '#3B82F6',
+                    hoverBackgroundColor: '#2563EB',
+                    borderRadius: 6,
+                    barThickness: 24
                 }]
             },
             options: {
@@ -516,12 +493,12 @@ document.addEventListener('DOMContentLoaded', function() {
                     y: { 
                         beginAtZero: true, 
                         max: 100, 
-                        grid: { color: '#222' },
-                        ticks: { color: '#666' }
+                        grid: { color: '#E2E8F0' },
+                        ticks: { color: '#718096' }
                     },
                     x: { 
                         grid: { display: false },
-                        ticks: { color: '#aaa' }
+                        ticks: { color: '#4A5568' }
                     }
                 },
                 plugins: {
@@ -531,7 +508,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
     
-    // 4. رسم خطي - النشاط اليومي
+    // رسم خطي
     const activityCtx = document.getElementById('activityChart');
     if (activityCtx) {
         <?php
@@ -560,12 +537,12 @@ document.addEventListener('DOMContentLoaded', function() {
                 datasets: [{
                     label: 'الاختبارات',
                     data: [<?php echo implode(',', $counts); ?>],
-                    borderColor: '#ffcc00',
-                    backgroundColor: 'rgba(255, 204, 0, 0.1)',
-                    borderWidth: 4,
+                    borderColor: '#3B82F6',
+                    backgroundColor: 'rgba(59, 130, 246, 0.08)',
+                    borderWidth: 3,
                     fill: true,
                     tension: 0.4,
-                    pointBackgroundColor: '#ffcc00',
+                    pointBackgroundColor: '#3B82F6',
                     pointRadius: 4
                 }]
             },
@@ -573,8 +550,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 responsive: true,
                 maintainAspectRatio: false,
                 scales: {
-                    y: { grid: { color: '#222' }, ticks: { color: '#666', stepSize: 1 } },
-                    x: { grid: { display: false }, ticks: { color: '#aaa' } }
+                    y: { grid: { color: '#E2E8F0' }, ticks: { color: '#718096', stepSize: 1 } },
+                    x: { grid: { display: false }, ticks: { color: '#4A5568' } }
                 },
                 plugins: {
                     legend: { display: false }
@@ -598,14 +575,12 @@ document.addEventListener('DOMContentLoaded', function() {
 }
 
 @media (max-width: 500px) {
-    [style*="grid-template-columns: repeat(auto-fit, minmax(400px"] {
+    [style*="grid-template-columns: repeat(auto-fit, minmax(380px"] {
         grid-template-columns: 1fr !important;
     }
     [style*="grid-template-columns: repeat(auto-fit, minmax(200px"] {
         grid-template-columns: repeat(2, 1fr) !important;
     }
-    [style*="grid-template-columns: repeat(auto-fit, minmax(150px"] {
-        grid-template-columns: repeat(2, 1fr) !important;
-    }
 }
 </style>
+

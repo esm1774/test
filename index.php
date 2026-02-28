@@ -602,7 +602,7 @@ $questionTypes = [
         <h1><i class="fas fa-microchip"></i> نظام الاختبارات الذكي</h1>
         <div class="header-links">
             <a href="index.php"><i class="fas fa-home"></i> الرئيسية</a>
-            <a href="index.php?tab=dashboard" style="background: rgba(255, 204, 0, 0.2); color: var(--primary-yellow);"><i class="fas fa-user-shield"></i> لوحة التحكم</a>
+            <a href="index.php?tab=dashboard" class="active"><i class="fas fa-user-shield"></i> لوحة التحكم</a>
             <a href="results.php"><i class="fas fa-chart-bar"></i> النتائج</a>
             <a href="external_results.php"><i class="fas fa-file-import"></i> نتائج خارجية</a>
             <a href="guide.php"><i class="fas fa-book-open"></i> الدليل</a>

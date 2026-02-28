@@ -232,11 +232,11 @@ include 'includes/responsive_header.php';
         <h1><i class="fas fa-chart-line"></i> النتائج والتقارير</h1>
         <div class="header-links">
             <a href="index.php"><i class="fas fa-home"></i> الرئيسية</a>
-            <a href="index.php?tab=dashboard" style="background: rgba(255, 204, 0, 0.2); color: var(--primary-yellow);"><i class="fas fa-user-shield"></i> لوحة التحكم</a>
+            <a href="index.php?tab=dashboard" class="active"><i class="fas fa-user-shield"></i> لوحة التحكم</a>
             <?php if ($is_admin): ?>
             <a href="teachers.php"><i class="fas fa-users-cog"></i> المعلمين</a>
             <?php endif; ?>
-            <a href="logout.php" style="background: rgba(255, 68, 68, 0.2); color: #ff4444;"><i class="fas fa-sign-out-alt"></i> خروج</a>
+            <a href="logout.php" class="logout-btn"><i class="fas fa-sign-out-alt"></i> خروج</a>
         </div>
     </header>
     
@@ -257,14 +257,14 @@ include 'includes/responsive_header.php';
         <?php endif; ?>
         
         <!-- تحليل وتصدير احترافي -->
-        <div class="filters" style="margin-bottom: 30px; background: linear-gradient(135deg, #1a1a1a 0%, #000 100%); padding: 30px; border-radius: 20px; border: 1px solid var(--primary-yellow); position: relative; overflow: hidden;">
-            <div style="position: absolute; top: -10px; left: -10px; font-size: 5rem; color: rgba(255, 204, 0, 0.05); transform: rotate(-15deg);"><i class="fas fa-file-invoice"></i></div>
-            <div style="color: white; width: 100%; margin-bottom: 20px; position: relative; z-index: 1;">
-                <h3 style="margin: 0 0 8px 0; font-size: 1.5rem; color: var(--primary-yellow); font-weight: 800;"><i class="fas fa-magic"></i> ذكاء الأعمال والتقارير</h3>
+        <div class="filters" style="margin-bottom: 25px; background: var(--card-bg); padding: 24px; border-radius: var(--radius-md); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); position: relative; overflow: hidden;">
+            <div style="position: absolute; top: -10px; left: -10px; font-size: 5rem; color: rgba(27, 42, 74, 0.03); transform: rotate(-15deg);"><i class="fas fa-file-invoice"></i></div>
+            <div style="width: 100%; margin-bottom: 16px; position: relative; z-index: 1;">
+                <h3 style="margin: 0 0 6px 0; font-size: 1.3rem; color: var(--primary); font-weight: 700;"><i class="fas fa-magic"></i> ذكاء الأعمال والتقارير</h3>
                 <p style="margin: 0; opacity: 0.8; font-size: 1rem;">قم بتحليل نتائج الطلاب وإصدار تقارير احترافية بضغطة زر</p>
             </div>
             <div style="display: flex; gap: 15px; flex-wrap: wrap; width: 100%; position: relative; z-index: 1;">
-                <select id="exportExamSelect" style="padding: 14px 25px; border-radius: 12px; border: 1px solid #333; font-size: 15px; min-width: 350px; background: #111; color: white;">
+                <select id="exportExamSelect" style="padding: 12px 20px; border-radius: 8px; border: 1.5px solid var(--border-color); font-size: 14px; min-width: 320px; background: var(--card-bg); color: var(--text-dark);">
                     <option value="">-- اختر الاختبار المستهدف للتحليل --</option>
                     <?php foreach ($exams as $exp): ?>
                     <option value="<?= $exp['id'] ?>"><?= htmlspecialchars($exp['subject_name'] . ' - ' . $exp['name']) ?></option>
@@ -320,23 +320,23 @@ include 'includes/responsive_header.php';
             </div>
             
             <div class="stat-card">
-                <div class="icon"><i class="fas fa-star" style="color: #ffcc00;"></i></div>
+                <div class="icon"><i class="fas fa-star" style="color: var(--warning);"></i></div>
                 <div class="value"><?php echo round($stats['max_percentage'] ?? 0, 1); ?>%</div>
                 <div class="label">أعلى درجة</div>
             </div>
             
             <?php if (($stats['needs_grading'] ?? 0) > 0): ?>
-            <div class="stat-card warning" style="background: rgba(255, 68, 68, 0.1); border-color: #ff4444;">
-                <div class="icon"><i class="fas fa-exclamation-triangle" style="color: #ff4444;"></i></div>
-                <div class="value" style="color: #ff4444;"><?php echo $stats['needs_grading']; ?></div>
-                <div class="label" style="color: #ff4444;">بانتظار التصحيح</div>
+            <div class="stat-card warning" style="background: rgba(245, 101, 101, 0.06); border-color: var(--danger);">
+                <div class="icon"><i class="fas fa-exclamation-triangle" style="color: var(--danger);"></i></div>
+                <div class="value" style="color: var(--danger);"><?php echo $stats['needs_grading']; ?></div>
+                <div class="label" style="color: var(--danger);">بانتظار التصحيح</div>
             </div>
             <?php endif; ?>
         </div>
         
         <!-- الفلاتر -->
-        <div class="filters" style="background: #111; border: 1px solid #222;">
-            <div style="font-weight: 700; color: var(--primary-yellow); margin-right: 10px;"><i class="fas fa-filter"></i> تصفية سريعة:</div>
+        <div class="filters" style="background: var(--card-bg); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm);">
+            <div style="font-weight: 700; color: var(--primary); margin-right: 10px;"><i class="fas fa-filter"></i> تصفية سريعة:</div>
             <select id="filterExam" onchange="applyFilters()">
                 <option value="">جميع الاختبارات</option>
                 <?php foreach ($exams as $exam): ?>

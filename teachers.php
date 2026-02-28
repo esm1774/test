@@ -306,7 +306,7 @@ try {
                     </div>
                 </div>
                 
-                <button type="submit" class="btn-submit">💾 حفظ التغييرات</button>
+                <button type="submit" class="btn btn-success">💾 حفظ التغييرات</button>
             </form>
         </div>
     </div>
