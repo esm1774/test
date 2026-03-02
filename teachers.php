@@ -178,7 +178,7 @@ try {
             <div class="message error">❌ <?php echo htmlspecialchars($error); ?></div>
         <?php endif; ?>
         
-        <div class="teachers-table-container">
+        <div class="table-container">
             <table>
                 <thead>
                     <tr>
