@@ -370,21 +370,7 @@ if (isset($_GET['exam_id'])) {
     include 'includes/responsive_header.php';
     ?>
 
-    <!-- الهيدر للديسكتوب فقط -->
-    <header class="header desktop-header">
-        <h1><i class="fas fa-file-import"></i> النتائج الخارجية</h1>
-        <div class="header-links">
-            <a href="index.php"><i class="fas fa-home"></i> الرئيسية</a>
-            <a href="index.php?tab=dashboard"><i class="fas fa-user-shield"></i> لوحة التحكم</a>
-            <a href="results.php"><i class="fas fa-chart-bar"></i> النتائج</a>
-            <a href="external_results.php" class="active"><i class="fas fa-file-import"></i> نتائج خارجية</a>
-            <a href="guide.php"><i class="fas fa-book-open"></i> الدليل</a>
-        </div>
-        <div class="user-info">
-            <span><i class="fas fa-user-circle"></i> <?php echo htmlspecialchars($teacher_name); ?><?php if ($is_admin): ?> <span class="badge">مدير</span><?php endif; ?></span>
-            <a href="logout.php" class="logout-btn"><i class="fas fa-sign-out-alt"></i> خروج</a>
-        </div>
-    </header>
+    <?php include 'includes/desktop_header.php'; ?>
 
     <div class="container">
         <div class="header-section">

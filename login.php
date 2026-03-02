@@ -65,26 +65,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             display: flex;
             align-items: center;
             justify-content: center;
+            min-height: 100vh;
             padding: 20px;
-            background-image: radial-gradient(circle at 20% 20%, rgba(255, 204, 0, 0.05) 0%, transparent 40%),
-                              radial-gradient(circle at 80% 80%, rgba(255, 204, 0, 0.05) 0%, transparent 40%);
+            background-color: #f7fafc; /* light gray background */
         }
         
         .login-container {
-            background: var(--card-bg);
-            border-radius: 24px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
             overflow: hidden;
             width: 100%;
             max-width: 440px;
-            border: 1px solid rgba(255, 204, 0, 0.1);
+            border: 1px solid var(--border-color);
         }
         
         .login-header {
-            background: linear-gradient(135deg, #1a1a1a 0%, #000 100%);
-            padding: 50px 30px;
+            background: var(--primary); /* Dark blue */
+            padding: 40px 30px;
             text-align: center;
-            border-bottom: 3px solid var(--primary-yellow);
+            color: #ffffff;
         }
         
         .login-form {
@@ -92,101 +92,101 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         
         .login-header .icon {
-            font-size: 50px;
-            color: var(--primary-yellow);
-            margin-bottom: 20px;
-            text-shadow: 0 0 20px rgba(255, 204, 0, 0.3);
+            font-size: 45px;
+            color: var(--secondary); /* Green accent */
+            margin-bottom: 15px;
         }
         
         .login-header h1 {
-            font-size: 26px;
-            font-weight: 800;
-            margin-bottom: 10px;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #ffffff;
         }
         
         .login-header p {
-            color: var(--text-muted);
+            color: rgba(255, 255, 255, 0.8);
             font-size: 15px;
+            margin: 0;
         }
         
         .form-group {
-            margin-bottom: 25px;
+            margin-bottom: 20px;
         }
         
         .form-group label {
             display: block;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             font-weight: 600;
-            color: var(--primary-yellow);
+            color: var(--text-dark);
             font-size: 14px;
         }
         
         .form-group input {
             width: 100%;
-            padding: 16px;
-            background: #111;
-            border: 2px solid #222;
-            border-radius: 12px;
-            font-size: 16px;
-            color: white;
+            padding: 14px 16px;
+            background: #ffffff;
+            border: 1.5px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 15px;
+            color: var(--text-dark);
             transition: all 0.3s ease;
         }
         
         .form-group input:focus {
             outline: none;
-            border-color: var(--primary-yellow);
-            background: #000;
-            box-shadow: 0 0 0 4px rgba(255, 204, 0, 0.1);
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(97, 208, 155, 0.15);
         }
         
         .btn-login {
             width: 100%;
-            padding: 16px;
-            background: linear-gradient(135deg, var(--primary-yellow) 0%, var(--secondary-yellow) 100%);
-            color: #000;
+            padding: 14px;
+            background: var(--secondary);
+            color: #1A202C;
             border: none;
-            border-radius: 12px;
-            font-size: 18px;
-            font-weight: 800;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
             cursor: pointer;
-            transition: all 0.3s ease;
-            margin-top: 10px;
+            transition: all 0.2s ease;
+            margin-top: 15px;
         }
         
         .btn-login:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(255, 204, 0, 0.3);
+            background: var(--secondary-hover, #4fc28b);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(97, 208, 155, 0.25);
+        }
+        
+        .error-message, .success-message {
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
         }
         
         .error-message {
-            background: rgba(255, 68, 68, 0.1);
-            color: #ff4444;
-            padding: 15px;
-            border-radius: 12px;
-            margin-bottom: 25px;
-            text-align: center;
-            border: 1px solid rgba(255, 68, 68, 0.2);
-            font-size: 14px;
+            background: rgba(245, 101, 101, 0.1);
+            color: #C53030;
+            border: 1px solid rgba(245, 101, 101, 0.2);
         }
         
         .success-message {
-            background: rgba(0, 200, 81, 0.1);
-            color: #00c851;
-            padding: 15px;
-            border-radius: 12px;
-            margin-bottom: 25px;
-            text-align: center;
-            border: 1px solid rgba(0, 200, 81, 0.2);
-            font-size: 14px;
+            background: rgba(72, 187, 120, 0.1);
+            color: #2F855A;
+            border: 1px solid rgba(72, 187, 120, 0.2);
         }
         
         .login-footer {
             text-align: center;
-            padding: 25px;
-            background: #0a0a0a;
+            padding: 20px;
+            background: #f8fafc;
             color: var(--text-muted);
             font-size: 13px;
-            border-top: 1px solid #1a1a1a;
+            border-top: 1px solid var(--border-color);
         }
     </style>
 </head>

@@ -41,10 +41,51 @@ $is_admin = $_SESSION['is_admin'] ?? false;
             border: 1px solid var(--border-color);
         }
         
+        .sidebar h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            color: var(--primary);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .sidebar-nav a:hover {
+            background: var(--hover-bg);
+            border-color: var(--border-color);
+        }
+
+        .sidebar-nav a.active {
+            background: var(--primary);
+            color: #fff;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
         @media (max-width: 1024px) {
             .container {
                 grid-template-columns: 1fr;
             }
+        }
+        
         .main-content {
             background: var(--card-bg);
             border-radius: 24px;
@@ -69,13 +110,13 @@ $is_admin = $_SESSION['is_admin'] ?? false;
         
         .section-title {
             font-size: 2rem;
-            color: var(--primary-yellow);
+            color: var(--primary);
             margin-bottom: 30px;
             display: flex;
             align-items: center;
             gap: 15px;
             padding-bottom: 20px;
-            border-bottom: 3px solid var(--primary-yellow);
+            border-bottom: 3px solid var(--primary);
         }
         
         .question-types {
@@ -86,24 +127,24 @@ $is_admin = $_SESSION['is_admin'] ?? false;
         }
         
         .question-card {
-            background: #111;
+            background: var(--card-bg);
             border-radius: 20px;
             padding: 25px;
             border: 1px solid var(--border-color);
-            border-right: 5px solid var(--primary-yellow);
+            border-right: 5px solid var(--primary);
             transition: all 0.3s;
             cursor: pointer;
         }
         
         .question-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(255, 204, 0, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
         }
         
-        .question-card h4 { color: var(--primary-yellow); margin-bottom: 15px; }
+        .question-card h4 { color: var(--primary); margin-bottom: 15px; }
         
         .faq-item {
-            background: #111;
+            background: var(--card-bg);
             border-radius: 15px;
             margin-bottom: 15px;
             border: 1px solid var(--border-color);
@@ -115,7 +156,8 @@ $is_admin = $_SESSION['is_admin'] ?? false;
             cursor: pointer;
             display: flex;
             justify-content: space-between;
-            color: #fff;
+            color: var(--text-dark);
+            font-weight: 600;
         }
         
         .faq-answer {
@@ -137,14 +179,7 @@ $is_admin = $_SESSION['is_admin'] ?? false;
     $currentPage = 'guide';
     include 'includes/responsive_header.php';
     ?>
-    <header class="header desktop-header">
-        <h1>📚 دليل استخدام نظام الاختبارات الذكي</h1>
-        <div class="header-links">
-            <a href="index.php?tab=dashboard"><i class="fas fa-user-shield"></i> لوحة التحكم</a>
-            <a href="index.php"><i class="fas fa-home"></i> الرئيسية</a>
-            <a href="#" onclick="window.print()"><i class="fas fa-print"></i> طباعة الدليل</a>
-        </div>
-    </header>
+    <?php include 'includes/desktop_header.php'; ?>
     
     <div class="container">
         <!-- Sidebar Navigation -->

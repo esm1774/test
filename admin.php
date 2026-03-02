@@ -587,19 +587,10 @@ $questionTypes = [
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>لوحة التحكم - نظام الاختبارات</title>
-    <!-- CSS will be included in responsive_header.php -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <?php include 'includes/common_css.php'; ?>
     <style>
-        * {
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-        }
-        
-        body {
-            margin: 0;
-            padding: 0;
-            background: #f0f2f5;
-            min-height: 100vh;
-        }
         
         /* Header - إخفاء على الموبايل */
         @media (max-width: 1024px) {
@@ -665,13 +656,6 @@ $questionTypes = [
             padding: 8px 20px;
             border-radius: 5px;
             text-decoration: none;
-        }
-        
-        /* Container */
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 20px;
         }
         
         /* Tabs */
@@ -1183,25 +1167,7 @@ $questionTypes = [
     include 'includes/responsive_header.php';
     ?>
     
-    <!-- الهيدر للديسكتوب فقط (يظهر فقط على شاشات أكبر من 1024px) -->
-    <header class="header desktop-header">
-        <h1>📝 نظام الاختبارات الذكي</h1>
-        <div class="header-links">
-            <a href="index.php">🏠 الرئيسية</a>
-            <a href="admin.php?tab=dashboard" style="background: rgba(255,255,255,0.2);">⚙️ لوحة التحكم</a>
-            <a href="results.php">📊 النتائج</a>
-            <a href="external_results.php">📥 نتائج خارجية</a>
-            <a href="guide.php">📖 الدليل</a>
-            <?php if ($is_admin): ?>
-            <a href="teachers.php">👥 المعلمين</a>
-            <a href="school_settings.php">🏫 الإعدادات</a>
-            <?php endif; ?>
-        </div>
-        <div class="user-info">
-            <span>👤 <?php echo htmlspecialchars($teacher_name); ?><?php if ($is_admin): ?> (مدير)<?php endif; ?></span>
-            <a href="logout.php" class="logout-btn">🚪 خروج</a>
-        </div>
-    </header>
+    <?php include 'includes/desktop_header.php'; ?>
     
     <div class="container">
         <?php if ($message): ?>

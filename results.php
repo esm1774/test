@@ -228,36 +228,26 @@ $questionTypes = [
 $currentPage = 'results'; // غيّر الاسم حسب الصفحة
 include 'includes/responsive_header.php';
 ?>
-    <header class="header desktop-header">
-        <h1><i class="fas fa-chart-line"></i> النتائج والتقارير</h1>
-        <div class="header-links">
-            <a href="index.php"><i class="fas fa-home"></i> الرئيسية</a>
-            <a href="index.php?tab=dashboard" class="active"><i class="fas fa-user-shield"></i> لوحة التحكم</a>
-            <?php if ($is_admin): ?>
-            <a href="teachers.php"><i class="fas fa-users-cog"></i> المعلمين</a>
-            <?php endif; ?>
-            <a href="logout.php" class="logout-btn"><i class="fas fa-sign-out-alt"></i> خروج</a>
-        </div>
-    </header>
+    <?php include 'includes/desktop_header.php'; ?>
     
     <div class="container">
         <!-- رسائل النجاح والخطأ -->
         <?php if ($successMessage): ?>
-        <div style="background: #d4edda; color: #155724; padding: 15px 20px; border-radius: 10px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
-            <span>✅ <?= htmlspecialchars($successMessage) ?></span>
-            <button onclick="this.parentElement.remove()" style="background: none; border: none; cursor: pointer; font-size: 1.2rem;">×</button>
+        <div class="alert alert-success">
+            <i class="fas fa-check-circle"></i> <?= htmlspecialchars($successMessage) ?>
+            <button onclick="this.parentElement.remove()" class="close-btn" style="color: inherit; margin-right: auto;">&times;</button>
         </div>
         <?php endif; ?>
         
         <?php if ($errorMessage): ?>
-        <div style="background: #f8d7da; color: #721c24; padding: 15px 20px; border-radius: 10px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
-            <span>❌ <?= htmlspecialchars($errorMessage) ?></span>
-            <button onclick="this.parentElement.remove()" style="background: none; border: none; cursor: pointer; font-size: 1.2rem;">×</button>
+        <div class="alert alert-error">
+            <i class="fas fa-exclamation-circle"></i> <?= htmlspecialchars($errorMessage) ?>
+            <button onclick="this.parentElement.remove()" class="close-btn" style="color: inherit; margin-right: auto;">&times;</button>
         </div>
         <?php endif; ?>
         
         <!-- تحليل وتصدير احترافي -->
-        <div class="filters" style="margin-bottom: 25px; background: var(--card-bg); padding: 24px; border-radius: var(--radius-md); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); position: relative; overflow: hidden;">
+        <div class="card" style="margin-bottom: 25px; position: relative; overflow: hidden; padding-top: 20px;">
             <div style="position: absolute; top: -10px; left: -10px; font-size: 5rem; color: rgba(27, 42, 74, 0.03); transform: rotate(-15deg);"><i class="fas fa-file-invoice"></i></div>
             <div style="width: 100%; margin-bottom: 16px; position: relative; z-index: 1;">
                 <h3 style="margin: 0 0 6px 0; font-size: 1.3rem; color: var(--primary); font-weight: 700;"><i class="fas fa-magic"></i> ذكاء الأعمال والتقارير</h3>
@@ -273,10 +263,10 @@ include 'includes/responsive_header.php';
                 <button onclick="openProfessionalReport()" class="btn btn-primary">
                     <i class="fas fa-print"></i> تقرير (PDF)
                 </button>
-                <button onclick="openAnalysis()" class="btn btn-secondary">
+                <button onclick="openAnalysis()" class="btn btn-outline">
                     <i class="fas fa-chart-line"></i> التحليل البياني
                 </button>
-                <button onclick="exportExcel()" class="btn btn-secondary">
+                <button onclick="exportExcel()" class="btn btn-outline">
                     <i class="fas fa-file-excel"></i> Excel
                 </button>
                 <?php if ($is_admin): ?>
@@ -335,8 +325,8 @@ include 'includes/responsive_header.php';
         </div>
         
         <!-- الفلاتر -->
-        <div class="filters" style="background: var(--card-bg); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm);">
-            <div style="font-weight: 700; color: var(--primary); margin-right: 10px;"><i class="fas fa-filter"></i> تصفية سريعة:</div>
+        <div class="filters">
+            <div style="font-weight: 700; color: var(--primary);"><i class="fas fa-filter"></i> تصفية سريعة:</div>
             <select id="filterExam" onchange="applyFilters()">
                 <option value="">جميع الاختبارات</option>
                 <?php foreach ($exams as $exam): ?>
@@ -361,7 +351,7 @@ include 'includes/responsive_header.php';
                 <option value="graded" <?php echo $filter_status === 'graded' ? 'selected' : ''; ?>>مصحح</option>
             </select>
             
-            <button class="btn btn-secondary" onclick="exportCSV()"><i class="fas fa-download"></i> تصدير البيانات</button>
+            <button class="btn btn-outline" style="margin-right: auto;" onclick="exportCSV()"><i class="fas fa-download"></i> تصدير البيانات</button>
         </div>
         
         <!-- جدول النتائج -->
@@ -414,19 +404,19 @@ include 'includes/responsive_header.php';
                          <td><?php echo date('Y/m/d H:i', strtotime($result['start_time'])); ?></td>
                          <td>
                              <div style="display: flex; gap: 5px;">
-                                 <button class="btn btn-secondary btn-sm" onclick="viewDetails('<?php echo $result['session_id']; ?>')" title="عرض الإجابات">
+                                 <button class="btn-action" onclick="viewDetails('<?php echo $result['session_id']; ?>')" title="عرض الإجابات">
                                      <i class="fas fa-eye"></i>
                                  </button>
                                  <?php if (!$result['is_fully_graded']): ?>
-                                 <button class="btn btn-primary btn-sm" onclick="viewDetails('<?php echo $result['session_id']; ?>')" title="بدء التصحيح">
-                                     <i class="fas fa-pen-nib"></i>
+                                 <button class="btn-action btn-edit" onclick="viewDetails('<?php echo $result['session_id']; ?>')" title="بدء التصحيح">
+                                     <i class="fas fa-pen-nib"></i> تصحيح
                                  </button>
                                  <?php endif; ?>
                                  <?php if ($is_admin): ?>
-                                 <button class="btn btn-secondary btn-sm" onclick="openEditModal(<?= $result['id'] ?>, '<?= htmlspecialchars(addslashes($result['student_name'])) ?>', <?= $result['class_id'] ?>, <?= round($result['total_points'], 1) ?>, <?= round($result['max_points'], 1) ?>)" title="تعديل يدوي">
+                                 <button class="btn-action btn-edit" onclick="openEditModal(<?= $result['id'] ?>, '<?= htmlspecialchars(addslashes($result['student_name'])) ?>', <?= $result['class_id'] ?>, <?= round($result['total_points'], 1) ?>, <?= round($result['max_points'], 1) ?>)" title="تعديل يدوي">
                                      <i class="fas fa-edit"></i>
                                  </button>
-                                 <button class="btn btn-danger btn-sm" onclick="confirmDelete(<?= $result['id'] ?>, '<?= htmlspecialchars(addslashes($result['student_name'])) ?>')" title="حذف النتيجة">
+                                 <button class="btn-action btn-delete" onclick="confirmDelete(<?= $result['id'] ?>, '<?= htmlspecialchars(addslashes($result['student_name'])) ?>')" title="حذف النتيجة">
                                      <i class="fas fa-trash"></i>
                                  </button>
                                  <?php endif; ?>

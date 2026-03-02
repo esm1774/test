@@ -152,21 +152,14 @@ $settings = array_merge($defaults, $settings);
 <body>
         <?php
         // الهيدر المتجاوب الجديد (يظهر على الموبايل والتابلت فقط)
-    $currentPage = 'school_settings';
+    $currentPage = 'school';
     include 'includes/responsive_header.php';
     ?>
+    <?php include 'includes/desktop_header.php'; ?>
     <div class="container">
-    <header class="header desktop-header">
-        <h1><i class="fas fa-school"></i> إعدادات المدرسة</h1>
-        <div class="header-links">
-            <a href="index.php"><i class="fas fa-home"></i> الرئيسية</a>
-            <a href="index.php?tab=dashboard"><i class="fas fa-user-shield"></i> لوحة التحكم</a>
-            <a href="results.php"><i class="fas fa-chart-bar"></i> النتائج</a>
-        </div>
-    </header>
         
         <?php if ($message): ?>
-            <div class="message <?php echo $messageType; ?>">
+            <div class="alert alert-<?php echo $messageType; ?>">
                 <?php echo $message; ?>
             </div>
         <?php endif; ?>

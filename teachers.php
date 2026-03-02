@@ -159,15 +159,7 @@ try {
     $currentPage = 'teachers';
     include 'includes/responsive_header.php';
     ?>
-    <header class="header desktop-header">
-        <h1><i class="fas fa-users-cog"></i> إدارة المعلمين</h1>
-        <div class="header-links">
-            <a href="index.php"><i class="fas fa-home"></i> الرئيسية</a>
-            <a href="index.php?tab=dashboard"><i class="fas fa-user-shield"></i> لوحة التحكم</a>
-            <a href="results.php"><i class="fas fa-chart-bar"></i> النتائج</a>
-            <a href="logout.php" style="background: rgba(255, 68, 68, 0.2); color: #ff4444;"><i class="fas fa-sign-out-alt"></i> خروج</a>
-        </div>
-    </header>
+    <?php include 'includes/desktop_header.php'; ?>
     
     <div class="container">
         <div class="page-header">
